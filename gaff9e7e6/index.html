@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي أبطال العقيدة الصغار 🌟</title>
+  
+  <!-- استيراد خط Cairo من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- تحميل Tailwind CSS للتنسيق المرن والمتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --sky: #0EA5E9;
+      --gold: #F59E0B;
+      --mint: #10B981;
+      --orange: #F97316;
+      --purple: #8B5CF6;
+      --bg-soft: #F0F9FF;
+      --bg-warm: #FFFBEB;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(135deg, #F0F9FF 0%, #FFFBEB 50%, #F0FDF4 100%);
+      min-height: 100vh;
+      color: #1E293B;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* خلفية زخرفية لطيفة بنجوم وغيوم ناعمة */
+    .bg-pattern {
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.1) 0%, transparent 25%),
+        radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 25%);
+    }
+
+    /* البطاقات الرئيسية بحواف دائرية 24px وظلال ناعمة */
+    .kid-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px -6px rgba(14, 165, 233, 0.14), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+      border: 3px solid #E0F2FE;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    /* أزرار طفولية ثلاثية الأبعاد مبهجة */
+    .btn-3d {
+      border-radius: 20px;
+      font-weight: 800;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38BDF8 0%, #0EA5E9 100%);
+      color: white;
+      box-shadow: 0 6px 0 #0284C7, 0 10px 20px rgba(14, 165, 233, 0.3);
+    }
+    .btn-sky:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+    .btn-sky:active:not(:disabled) {
+      box-shadow: 0 2px 0 #0284C7;
+      transform: translateY(4px);
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      color: white;
+      box-shadow: 0 6px 0 #059669, 0 10px 20px rgba(16, 185, 129, 0.3);
+    }
+    .btn-mint:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+    .btn-mint:active:not(:disabled) {
+      box-shadow: 0 2px 0 #059669;
+      transform: translateY(4px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      color: #451A03;
+      box-shadow: 0 6px 0 #D97706, 0 10px 20px rgba(245, 158, 11, 0.3);
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+    .btn-gold:active:not(:disabled) {
+      box-shadow: 0 2px 0 #D97706;
+      transform: translateY(4px);
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #A78BFA 0%, #8B5CF6 100%);
+      color: white;
+      box-shadow: 0 6px 0 #6D28D9, 0 10px 20px rgba(139, 92, 246, 0.3);
+    }
+    .btn-purple:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+    .btn-purple:active:not(:disabled) {
+      box-shadow: 0 2px 0 #6D28D9;
+      transform: translateY(4px);
+    }
+
+    /* أزرار الخيارات */
+    .option-card {
+      border-radius: 20px;
+      border: 3px solid #E2E8F0;
+      background: #FFFFFF;
+      box-shadow: 0 5px 0 #CBD5E1;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: #38BDF8;
+      background: #F0F9FF;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 #7DD3FC;
+    }
+
+    .option-card:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #7DD3FC;
+    }
+
+    .option-correct {
+      border-color: #10B981 !important;
+      background: #ECFDF5 !important;
+      box-shadow: 0 5px 0 #059669 !important;
+      color: #065F46 !important;
+      animation: bounceCelebrate 0.6s ease;
+    }
+
+    .option-wrong {
+      border-color: #F97316 !important;
+      background: #FFF7ED !important;
+      box-shadow: 0 5px 0 #EA580C !important;
+      color: #9A3412 !important;
+      animation: gentleWobble 0.5s ease;
+    }
+
+    .option-dimmed {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    /* فراغ أكمل الجملة */
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      padding: 4px 18px;
+      margin: 0 6px;
+      border-radius: 16px;
+      background: #FEF3C7;
+      border: 3px dashed #F59E0B;
+      color: #B45309;
+      font-weight: 900;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      vertical-align: middle;
+    }
+
+    .blank-slot.filled {
+      background: #DBEAFE;
+      border: 3px solid #0EA5E9;
+      color: #0369A1;
+      transform: scale(1.06);
+    }
+
+    .blank-slot.filled-correct {
+      background: #D1FAE5;
+      border: 3px solid #10B981;
+      color: #065F46;
+    }
+
+    .blank-slot.filled-wrong {
+      background: #FFEDD5;
+      border: 3px solid #F97316;
+      color: #9A3412;
+    }
+
+    /* حركات CSS مبهجة */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-enter {
+      animation: slideUpFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bounceCelebrate {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.05) rotate(-1deg); }
+      60% { transform: scale(0.98) rotate(1deg); }
+    }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    /* نجوم متطايرة عند الإجابة الصحيحة */
+    .floating-star {
+      position: fixed;
+      pointer-events: none;
+      font-size: 2rem;
+      z-index: 9999;
+      animation: flyStar 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes flyStar {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(240deg);
+      }
+    }
+
+    /* كانفاس القصاصات الملونة */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* اختيار الشخصية */
+    .avatar-btn {
+      border-radius: 20px;
+      border: 3px solid #E2E8F0;
+      background: #F8FAFC;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .avatar-btn:hover {
+      transform: translateY(-3px);
+      border-color: #7DD3FC;
+    }
+    .avatar-btn.selected {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="bg-pattern selection:bg-sky-200 selection:text-sky-900">
+
+  <!-- كانفاس القصاصات الاحتفالية -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- الشريط العلوي الثابت -->
+  <header id="topBar" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-sky-100 shadow-sm transition-all">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- معلومات الطفل -->
+      <div class="flex items-center gap-2 bg-sky-50 border-2 border-sky-200 px-3 py-1.5 rounded-2xl shrink-0">
+        <span id="headerAvatar" class="text-2xl sm:text-3xl leading-none">🦁</span>
+        <span id="headerName" class="font-extrabold text-sky-900 text-sm sm:text-base max-w-[110px] sm:max-w-[160px] truncate">بطل العقيدة</span>
+      </div>
+
+      <!-- شريط التقدم بالنجوم (يظهر أثناء الاختبار) -->
+      <div id="progressContainer" class="hidden flex-1 max-w-md flex flex-col gap-1">
+        <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-slate-600 px-1">
+          <span id="questionCounterText">السؤال 1 من 20</span>
+          <span id="progressPercentText" class="text-sky-600">5%</span>
+        </div>
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+          <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-l from-amber-400 via-orange-400 to-sky-500 transition-all duration-500" style="width: 5%;"></div>
+        </div>
+      </div>
+
+      <!-- عداد النجوم + زر الصوت -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="starsBadge" class="hidden flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-3 py-1.5 rounded-2xl shadow-sm">
+          <span class="text-xl sm:text-2xl">⭐</span>
+          <span id="scoreDisplay" class="font-black text-amber-700 text-base sm:text-lg">0</span>
+        </div>
+
+        <button id="soundToggleBtn" onclick="toggleSound()" aria-label="تشغيل أو كتم الصوت"
+          class="w-11 h-11 rounded-2xl bg-purple-50 hover:bg-purple-100 border-2 border-purple-200 flex items-center justify-center text-xl sm:text-2xl transition active:scale-95 cursor-pointer"
+          title="تشغيل / كتم الصوت">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- الحاوية الرئيسية للتطبيق -->
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ========================================== -->
+    <!-- 1. شاشة البداية (الترحيب بالطفل وولي الأمر) -->
+    <!-- ========================================== -->
+    <section id="startScreen" class="kid-card p-6 sm:p-10 animate-card-enter">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center gap-2 bg-amber-100 text-amber-800 border-2 border-amber-300 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base mb-4">
+          <span>🕌</span>
+          <span>دورة العقيدة الإسلامية للأطفال (الصفوف 3 - 5 الابتدائي)</span>
+        </div>
+        
+        <h1 class="text-3xl sm:text-5xl font-black text-sky-600 leading-tight mb-3 drop-shadow-sm">
+          تحدي أبطال العقيدة الصغار <span class="inline-block animate-float">🌟</span>
+        </h1>
+        
+        <div class="bg-gradient-to-r from-sky-50 via-amber-50 to-emerald-50 border-2 border-sky-200 rounded-2xl p-4 sm:p-5 max-w-2xl mx-auto text-slate-700 text-base sm:text-lg leading-relaxed font-bold">
+          أهلاً بك يا بطل في تحدي العقيدة الممتع! 🌟 هيا نكتشف كنوز الإيمان معاً، ونتعرف على حب الله ورسوله ﷺ في رحلة شيقة من <span class="text-amber-600 font-black">20 تحدياً رائعاً</span> نجمع فيها النجوم الذهبية! 🚀
+        </div>
+      </div>
+
+      <!-- إدخال اسم الطفل -->
+      <div class="max-w-xl mx-auto space-y-6">
+        <div>
+          <label for="childNameInput" class="block text-lg sm:text-xl font-black text-slate-800 mb-2">
+            ✍️ اكتب اسمك الجميل أو لقبك المفضل يا بطل:
+          </label>
+          <input type="text" id="childNameInput" maxlength="25" placeholder="مثال: عمر، سارة، بطل الإسلام..."
+            class="w-full text-lg sm:text-xl font-extrabold text-sky-900 bg-sky-50/70 border-3 border-sky-300 focus:border-amber-400 focus:bg-white focus:outline-none rounded-2xl px-5 py-4 transition shadow-inner" />
+        </div>
+
+        <!-- اختيار الشخصية -->
+        <div>
+          <p class="text-lg sm:text-xl font-black text-slate-800 mb-3">
+            🎭 اختر الشخصية التي تمثلك في التحدي:
+          </p>
+          <div id="avatarGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" onclick="selectAvatar('🦁', 'أسد شجاع', this)" class="avatar-btn selected p-3 sm:p-4 flex flex-col items-center gap-1">
+              <span class="text-4xl sm:text-5xl">🦁</span>
+              <span class="font-extrabold text-slate-700 text-sm sm:text-base">أسد</span>
+            </button>
+            <button type="button" onclick="selectAvatar('🚀', 'رائد فضاء', this)" class="avatar-btn p-3 sm:p-4 flex flex-col items-center gap-1">
+              <span class="text-4xl sm:text-5xl">🚀</span>
+              <span class="font-extrabold text-slate-700 text-sm sm:text-base">رائد فضاء</span>
+            </button>
+            <button type="button" onclick="selectAvatar('🌟', 'نجم ساطع', this)" class="avatar-btn p-3 sm:p-4 flex flex-col items-center gap-1">
+              <span class="text-4xl sm:text-5xl">🌟</span>
+              <span class="font-extrabold text-slate-700 text-sm sm:text-base">نجم</span>
+            </button>
+            <button type="button" onclick="selectAvatar('🌸', 'زهرة جميلة', this)" class="avatar-btn p-3 sm:p-4 flex flex-col items-center gap-1">
+              <span class="text-4xl sm:text-5xl">🌸</span>
+              <span class="font-extrabold text-slate-700 text-sm sm:text-base">زهرة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- زر الانطلاق -->
+        <div class="pt-2">
+          <button id="startQuizBtn" type="button" onclick="startQuiz()" class="btn-3d btn-mint w-full py-4 sm:py-5 text-2xl sm:text-3xl flex items-center justify-center gap-3">
+            <span>ابدأ التحدي الآن!</span>
+            <span class="text-3xl">🚀</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. شاشة الأسئلة التفاعلية                   -->
+    <!-- ========================================== -->
+    <section id="quizScreen" class="hidden">
+      <div id="questionCard" class="kid-card p-5 sm:p-8 animate-card-enter">
+        
+        <!-- شارات نوع السؤال ومستواه -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <span id="qTypeBadge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-sky-100 text-sky-800 border-2 border-sky-200">
+            🎯 اختر الإجابة الصحيحة
+          </span>
+          <span id="qLevelBadge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-amber-100 text-amber-800 border-2 border-amber-200">
+            🌟 سهل وممتع
+          </span>
+        </div>
+
+        <!-- موضوع الدرس الصغير -->
+        <div class="mb-3">
+          <span id="qTopicTag" class="text-xs sm:text-sm font-extrabold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1 rounded-xl">
+            📚 موضوع: حصالة الصدقة
+          </span>
+        </div>
+
+        <!-- نص السؤال (يدعم الجمل العادية وجمل أكمل الفراغ) -->
+        <h2 id="questionText" class="text-2xl sm:text-3xl font-black text-slate-800 leading-relaxed mb-6">
+          نص السؤال يظهر هنا...
+        </h2>
+
+        <!-- منطقة الخيارات التفاعلية -->
+        <div id="optionsContainer" class="space-y-3.5">
+          <!-- يتم توليد الأزرار برمجياً هنا -->
+        </div>
+
+        <!-- صندوق التغذية الراجعة الفورية + كنز أطبقه اليوم -->
+        <div id="feedbackBox" class="hidden mt-6 rounded-3xl p-5 sm:p-6 border-3 transition-all animate-card-enter">
+          <div class="flex items-start gap-3 mb-3">
+            <span id="feedbackIcon" class="text-3xl sm:text-4xl shrink-0">🌟</span>
+            <div>
+              <h3 id="feedbackTitle" class="text-xl sm:text-2xl font-black mb-1">ممتاز يا بطل!</h3>
+              <p id="feedbackExplanation" class="text-base sm:text-lg font-bold leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- صندوق كنز أطبقه اليوم -->
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mt-4 flex items-start gap-3 shadow-sm">
+            <span class="text-2xl sm:text-3xl shrink-0">💡</span>
+            <div>
+              <h4 class="font-black text-amber-800 text-base sm:text-lg">كنز أطبقه اليوم:</h4>
+              <p id="dailyTreasureText" class="font-bold text-amber-950 text-sm sm:text-base leading-relaxed mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- زر السؤال التالي -->
+          <div class="mt-5">
+            <button id="nextQuestionBtn" onclick="nextQuestion()" class="btn-3d btn-sky w-full py-4 text-xl sm:text-2xl flex items-center justify-center gap-2">
+              <span id="nextBtnLabel">السؤال التالي</span>
+              <span>⬅️</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. شاشة النتيجة وشهادة التفوق              -->
+    <!-- ========================================== -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <div class="kid-card p-6 sm:p-9 text-center animate-card-enter">
+        
+        <div class="inline-block bg-amber-100 border-2 border-amber-300 text-amber-900 font-black px-5 py-1.5 rounded-full text-base sm:text-lg mb-3">
+          🎉 مبارك إتمام التحدي بنجاح! 🎉
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-black text-sky-600 mb-2">
+          أحسنت يا <span id="resultChildName" class="text-orange-500">بطل</span> <span id="resultChildAvatar">🦁</span>!
+        </h2>
+
+        <!-- الوسام والنتيجة -->
+        <div class="my-6 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="bg-gradient-to-br from-amber-50 to-yellow-100 border-3 border-amber-300 rounded-3xl px-6 py-4 shadow-sm w-full sm:w-auto">
+            <p class="text-sm font-extrabold text-amber-800">النجوم التي جمعتها</p>
+            <p class="text-3xl sm:text-4xl font-black text-amber-600 mt-1">
+              ⭐ <span id="finalScoreText">20</span> <span class="text-xl text-slate-600">من 20</span>
+            </p>
+          </div>
+
+          <div class="bg-gradient-to-br from-purple-50 to-sky-50 border-3 border-purple-300 rounded-3xl px-6 py-4 shadow-sm w-full sm:w-auto">
+            <p class="text-sm font-extrabold text-purple-800">الوسام المستحق</p>
+            <p id="medalTitleText" class="text-2xl sm:text-3xl font-black text-purple-700 mt-1">
+              وسام بطل الإيمان والعقيدة 👑
+            </p>
+          </div>
+        </div>
+
+        <!-- معاينة شهادة التفوق المصورة -->
+        <div class="my-6">
+          <p class="text-base sm:text-lg font-extrabold text-slate-700 mb-3">
+            📜 هذه شهادتك الخاصة جاهزة للحفظ والمشاركة مع الأهل والأصدقاء:
+          </p>
+          <div class="max-w-3xl mx-auto rounded-2xl overflow-hidden border-4 border-amber-300 shadow-xl bg-white">
+            <canvas id="certificateCanvas" width="1200" height="850" class="w-full h-auto block"></canvas>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم والمشاركة الـ 4 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mt-6">
+          <button onclick="downloadCertificate()" class="btn-3d btn-mint py-4 px-5 text-lg sm:text-xl flex items-center justify-center gap-2">
+            <span>⬇️</span>
+            <span>حفظ شهادة البطل كصورة (PNG)</span>
+          </button>
+
+          <button onclick="shareWhatsApp()" class="btn-3d btn-sky py-4 px-5 text-lg sm:text-xl flex items-center justify-center gap-2">
+            <span>💬</span>
+            <span>مشاركة النتيجة عبر واتساب</span>
+          </button>
+
+          <button onclick="toggleReviewSection()" class="btn-3d btn-gold py-4 px-5 text-lg sm:text-xl flex items-center justify-center gap-2">
+            <span>📖</span>
+            <span>مراجعة الأسئلة والكنوز</span>
+          </button>
+
+          <button onclick="restartQuiz()" class="btn-3d btn-purple py-4 px-5 text-lg sm:text-xl flex items-center justify-center gap-2">
+            <span>🔄</span>
+            <span>العب مرة أخرى</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- 4. قسم مراجعة الأسئلة                      -->
+      <!-- ========================================== -->
+      <div id="reviewSection" class="hidden kid-card p-5 sm:p-8 animate-card-enter">
+        <div class="flex items-center justify-between border-b-2 border-slate-100 pb-4 mb-6">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-black text-sky-700">📖 مراجعة الأسئلة والكنوز الإيمانية</h3>
+            <p class="text-slate-600 font-bold text-sm sm:text-base mt-1">مراجعة ممتعة لتثبيت أجمل معاني العقيدة في قلوبنا</p>
+          </div>
+          <button onclick="toggleReviewSection()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-4 py-2 rounded-xl cursor-pointer">
+            إغلاق ✖️
+          </button>
+        </div>
+
+        <div id="reviewList" class="space-y-4">
+          <!-- تُملأ برمجياً بجميع الأسئلة العشرين -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. نظام المؤثرات الصوتية البرمجية (Web Audio API محمي بـ try/catch)
+       ========================================================================= */
+    let audioCtx = null;
+    let isSoundEnabled = true;
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      try {
+        isSoundEnabled = !isSoundEnabled;
+        const btn = document.getElementById('soundToggleBtn');
+        if (btn) btn.textContent = isSoundEnabled ? '🔊' : '🔇';
+        if (isSoundEnabled) {
+          initAudio();
+          playClickSound();
+        }
+      } catch (e) {}
+    }
+
+    function playClickSound() {
+      try {
+        if (!isSoundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function playSuccessSound() {
+      try {
+        if (!isSoundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const startTime = audioCtx.currentTime + i * 0.09;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.15, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.23);
+        });
+      } catch (e) {}
+    }
+
+    function playGentleEncourageSound() {
+      try {
+        if (!isSoundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        const notes = [392.00, 440.00]; // G4 -> A4 نغمة لطيفة مشجعة
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const startTime = audioCtx.currentTime + i * 0.14;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.12, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function playCelebrationFanfare() {
+      try {
+        if (!isSoundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const startTime = audioCtx.currentTime + i * 0.11;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.16, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.29);
+        });
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. بنك الأسئلة التفاعلي (20 سؤالاً شاملاً لجميع مواضيع الدورة)
+       ========================================================================= */
+    const QUESTIONS = [
+      {
+        id: 1,
+        topic: "حصالة الصدقة في البيت",
+        type: "situation",
+        level: "easy",
+        question: "موقف في بيتنا: وضعنا (حصالة للصدقة) في مكان ظاهر في الصالة، ووضع فيها الوالدان نقوداً أمامنا. لماذا نحرص على ذلك؟",
+        options: [
+          { text: "لكي نشتري بها ألعاباً جديدة لأنفسنا في العيد", emoji: "🧸", isCorrect: false },
+          { text: "لنتعود جميعاً على حب الخير ومساعدة المحتاجين كل يوم", emoji: "💝", isCorrect: true },
+          { text: "لأن الحصالة قطعة زينة جميلة فقط في البيت", emoji: "🏺", isCorrect: false }
+        ],
+        explanation: "وضع حصالة الصدقة في مكان بارز ومشاركة الأسرة فيها يزرع حب العطاء والرحمة في قلوبنا منذ الصغر.",
+        treasure: "شارك أسرتك اليوم في وضع حصالة للصدقة في مكان واضح بالبيت، وضع فيها ولو مبلغاً صغيراً بنية الصدقة!"
+      },
+      {
+        id: 2,
+        topic: "تبسيط معنى لا إله إلا الله",
+        type: "mcq",
+        level: "easy",
+        question: "أجمل وأعظم كلمة في حياتنا هي (لا إله إلا الله)، فما معناها البسيط؟",
+        options: [
+          { text: "أن نكون أقوياء وأذكياء في المدرسة فقط", emoji: "🎒", isCorrect: false },
+          { text: "أن نحب السفر واللعب مع أصدقائنا", emoji: "⚽", isCorrect: false },
+          { text: "لا أحد يستحق أن نعبده ونصلي له وندعوه إلا الله وحده", emoji: "☝️", isCorrect: true }
+        ],
+        explanation: "(لا إله إلا الله) تعني أنه لا معبود بحق يستحق صلاتنا ودعاءنا وحبنا الكامل إلا الله وحده لا شريك له.",
+        treasure: "قل الآن من قلبك وأنت مبتسم: (أشهد أن لا إله إلا الله) واستشعر أن الله هو ربك وخالقك الوحيد."
+      },
+      {
+        id: 3,
+        topic: "الشرك بالله",
+        type: "tf",
+        level: "medium",
+        question: "الأقوام السابقة في زمن الأنبياء كانوا يعبدون الله، ولكن خطأهم العظيم أنهم كانوا يعبدون معه آلهة أخرى (وهذا يسمى الشرك بالله).",
+        options: [
+          { text: "صح", emoji: "✅", isCorrect: true },
+          { text: "خطأ", emoji: "❌", isCorrect: false }
+        ],
+        explanation: "نعم! المشركون كانوا يعرفون الله، لكنهم أشركوا معه غيره في العبادة والدعاء، والله يحب أن نعبده وحده دون شريك.",
+        treasure: "عندما تحتاج أي شيء أو تخاف، ادعُ الله وحده مباشرة وقل: (يا رب ساعدني)؛ فالله يسمعك ويحبك."
+      },
+      {
+        id: 4,
+        topic: "معنى أشهد أن محمداً رسول الله",
+        type: "fill",
+        level: "easy",
+        sentenceBefore: "معنى (أشهد أن محمداً رسول الله) أن أصدّقه، وأطيعه فيما أمر، وأعبد الله كما",
+        sentenceAfter: "عليه الصلاة والسلام.",
+        options: [
+          { text: "نسينا", emoji: "💭", isCorrect: false },
+          { text: "علّمنا", emoji: "📖", isCorrect: true },
+          { text: "لعبنا", emoji: "🎈", isCorrect: false }
+        ],
+        explanation: "نحن نحب نبينا محمداً ﷺ ونتبع سنته وطريقته في الصلاة والأخلاق لأن الله أرسله ليعلمنا طريق الجنة.",
+        treasure: "طبّق اليوم سنة جميلة علمنا إياها النبي ﷺ: التبسم في وجه أهلك وقول (السلام عليكم) بصوت جميل."
+      },
+      {
+        id: 5,
+        topic: "قدرة الله في خلق الكون والإنسان",
+        type: "mcq",
+        level: "easy",
+        question: "حين ننظر إلى الشمس المشرقة، والقمر المنير، وعينينا اللتين نبصر بهما، على ماذا يدل ذلك؟",
+        options: [
+          { text: "أن الشمس والقمر ظهرا بالصدفة وحدهما", emoji: "🎲", isCorrect: false },
+          { text: "أن الإنسان هو الذي صنع النجوم والسماء", emoji: "🔭", isCorrect: false },
+          { text: "على قدرة الله العظيمة وحكمته في خلق الكون والإنسان", emoji: "🌍", isCorrect: true }
+        ],
+        explanation: "كل شيء بديع في السماء والأرض وفي أجسامنا يدل على عظمة الله الخالق سبحانه الذي خلقنا في أحسن تقويم.",
+        treasure: "انظر اليوم إلى السماء أو إلى يديك وقل: (سبحان الله ما أعظم خلق الله!) واشكر الله على نعمة البصر."
+      },
+      {
+        id: 6,
+        topic: "من خلق الله؟",
+        type: "mcq",
+        level: "medium",
+        question: "إذا سأل طفل ذكي: (كل شيء له صانع، فمن خلق الله؟) فما الإجابة الصحيحة والمطمئنة؟",
+        options: [
+          { text: "الله هو الخالق الأول الذي ليس قبله شيء، ولا يحتاج لأحد يخلقه", emoji: "✨", isCorrect: true },
+          { text: "هناك مخلوق آخر خلق الله", emoji: "❓", isCorrect: false },
+          { text: "لا نستطيع معرفة ذلك أبداً", emoji: "🙈", isCorrect: false }
+        ],
+        explanation: "المخلوقات هي التي تحتاج لمن يخلقها، أما الله سبحانه فهو (الأول) الذي ليس قبله شيء، وهو الخالق لكل شيء.",
+        treasure: "إذا خطر ببالك هذا السؤال فقل بثقة: (آمنت بالله ورسوله، الله هو الأول الخالق سبحانه)."
+      },
+      {
+        id: 7,
+        topic: "مراقبة الله في السر والعلن",
+        type: "situation",
+        level: "easy",
+        question: "موقف من حياتي: كنت وحدك في الغرفة ووجدت قطعة حلوى لأخيك الصغير، ولم يكن هناك أحد يراك. ماذا تتذكر فوراً؟",
+        options: [
+          { text: "آخذها بسرعة لأن الغرفة خالية تماماً", emoji: "🍬", isCorrect: false },
+          { text: "أتذكر أن الله يراني ويسمعني في كل مكان فأتركها لأخي", emoji: "👀", isCorrect: true },
+          { text: "أخفيها تحت الوسادة حتى لا يراها أحد", emoji: "🛏️", isCorrect: false }
+        ],
+        explanation: "هذه هي (مراقبة الله)! المؤمن يعلم أن الله يراه في السر والعلن، فيفعل الخير ويبتعد عن الخطأ حتى وهو وحده.",
+        treasure: "تذكر طوال اليوم جملة جميلة: (الله معي، الله ناظر إليّ، الله شاهد عليّ)."
+      },
+      {
+        id: 8,
+        topic: "الركن الرابع: صوم رمضان",
+        type: "mcq",
+        level: "easy",
+        question: "صوم شهر رمضان هو الركن الرابع من أركان الإسلام، فلماذا شرع الله لنا الصيام؟",
+        options: [
+          { text: "لكي ننام طوال النهار ولا نفعل شيئاً", emoji: "😴", isCorrect: false },
+          { text: "لأن الطعام ينتهي في شهر رمضان", emoji: "🍽️", isCorrect: false },
+          { text: "لنتعلم طاعة الله والصبر والشعور بالفقراء والمحتاجين", emoji: "🌙", isCorrect: true }
+        ],
+        explanation: "شرع الله الصيام لندرب أنفسنا على طاعة الله، ونشعر بجوع الفقراء فنعطف عليهم ونتصدق.",
+        treasure: "عندما تشعر بالعطش أو الجوع يوماً ما، تذكر إخوانك الفقراء وادعُ الله أن يرزقهم ويطعمهم."
+      },
+      {
+        id: 9,
+        topic: "الهدف الأسمى من الصوم",
+        type: "fill",
+        level: "medium",
+        sentenceBefore: "قال الله تعالى: (يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ... لَعَلَّكُمْ",
+        sentenceAfter: ").",
+        options: [
+          { text: "تَلْعَبُونَ", emoji: "🎮", isCorrect: false },
+          { text: "تَسَافِرُونَ", emoji: "✈️", isCorrect: false },
+          { text: "تَتَّقُونَ", emoji: "🌟", isCorrect: true }
+        ],
+        explanation: "الهدف الأسمى والغاية الكبرى من الصيام هي تحقيق (التقوى) في قلوبنا وسلوكنا.",
+        treasure: "اسأل الله في دعائك اليوم: (اللهم ارزقني التقوى واجعلني من عبادك الصالحين)."
+      },
+      {
+        id: 10,
+        topic: "ما هي التقوى؟",
+        type: "mcq",
+        level: "medium",
+        question: "ما المعنى البسيط والجميل لكلمة (التقوى) التي يحبها الله؟",
+        options: [
+          { text: "أن ألبس ملابس جديدة في يوم الجمعة فقط", emoji: "👕", isCorrect: false },
+          { text: "أن أجعل بيني وبين ما يغضب الله وقاية بفعل الطاعات وترك المعاصي", emoji: "🛡️", isCorrect: true },
+          { text: "أن أكون سريعاً في الجري والسباق", emoji: "🏃", isCorrect: false }
+        ],
+        explanation: "التقوى أن تجعل بينك وبين غضب الله وقاية بفعل الطاعات وترك المعاصي حباً في الله وخوفاً منه.",
+        treasure: "اختر اليوم عملاً يحبه الله (مثل بر الوالدين أو الصدق) وافعله بنية التقوى."
+      },
+      {
+        id: 11,
+        topic: "الزكاة وأهميتها",
+        type: "tf",
+        level: "easy",
+        question: "الزكاة هي الركن الثالث من أركان الإسلام، وهي حق للفقراء والمساكين وتطهر المال وتزيده بركة وخيراً.",
+        options: [
+          { text: "صح", emoji: "✅", isCorrect: true },
+          { text: "خطأ", emoji: "❌", isCorrect: false }
+        ],
+        explanation: "أحسنت! الزكاة تطهر المال وتنشر المحبة بين الأغنياء والفقراء، ولا تنقص المال بل تبارك فيه.",
+        treasure: "تذكر دائماً أن في مال الأغنياء حقاً معلوماً للفقراء والمساكين يبارك الله به الرزق."
+      },
+      {
+        id: 12,
+        topic: "قصة أصحاب الجنة",
+        type: "mcq",
+        level: "medium",
+        question: "في قصة (أصحاب الجنة - أصحاب البستان) في القرآن الكريم، لماذا احترق بستانهم الجميل؟",
+        options: [
+          { text: "لأنهم سقوا الأشجار بماء كثير جداً", emoji: "💧", isCorrect: false },
+          { text: "لأنهم أعطوا كل الثمار للفقراء", emoji: "🧺", isCorrect: false },
+          { text: "لأنهم بخلوا ومنعوا حق الفقراء والمساكين من ثمار البستان", emoji: "🌴", isCorrect: true }
+        ],
+        explanation: "أصحاب البستان قرروا قطف الثمار في الصباح الباكر قبل أن يراهم الفقراء، فعاقبهم الله على بخلهم، فنتعلم شكر النعم ومشاركتها.",
+        treasure: "إذا كان معك طعام أو حلوى لذيذة، شارك جزءاً منها مع إخوتك أو أصدقائك شكراً لله على نعمه."
+      },
+      {
+        id: 13,
+        topic: "فضل الصلاة وأهميتها",
+        type: "fill",
+        level: "easy",
+        sentenceBefore: "الصلاة هي عمود الدين، وهي أول عمل يُحاسب عليه العبد يوم",
+        sentenceAfter: "فإذا صلحت صلح سائر عمله.",
+        options: [
+          { text: "الخميس", emoji: "📅", isCorrect: false },
+          { text: "القيامة", emoji: "⚖️", isCorrect: true },
+          { text: "العيد", emoji: "🎉", isCorrect: false }
+        ],
+        explanation: "الصلاة هي صلتنا اليومية بالله، وهي أول ما نُسأل عنه يوم القيامة، لذا نحافظ عليها في وقتها.",
+        treasure: "عندما تسمع الأذان اليوم، استعد للصلاة بفرح لأنك ستقف بين يدي الله الذي يحبك."
+      },
+      {
+        id: 14,
+        topic: "حديث النهر والصلوات الخمس",
+        type: "mcq",
+        level: "easy",
+        question: "شبّه النبي ﷺ الصلوات الخمس بنهرٍ جارٍ أمام بيت أحدنا يغتسل منه كل يوم 5 مرات؛ فماذا تفعل الصلوات الخمس بذنوبنا؟",
+        options: [
+          { text: "تمحو الذنوب وتنقي قلوبنا كما ينظف الماء الجسم من الأوساخ", emoji: "🏞️", isCorrect: true },
+          { text: "تُتعبنا ولا فائدة منها", emoji: "😓", isCorrect: false },
+          { text: "تُعلّمنا السباحة في النهر", emoji: "🏊", isCorrect: false }
+        ],
+        explanation: "ما أجمل هذا التشبيه النبوي! كل صلاة نصليها تغسل أخطاءنا الصغيرة وتجعل قلوبنا بيضاء نقية.",
+        treasure: "تخيل وأنت تتوضأ وتصلي أن ذنوبك تتساقط وتصبح صفحتك بيضاء نظيفة عند الله."
+      },
+      {
+        id: 15,
+        topic: "قصة فرض وعدد الصلوات",
+        type: "mcq",
+        level: "medium",
+        question: "في رحلة الإسراء والمعراج، كم صلاة فرضها الله في البداية، ثم كم أصبحت بعد تخفيف الله ورحمته بنا؟",
+        options: [
+          { text: "فُرضت 10 صلوات ثم أصبحت صلاة واحدة", emoji: "1️⃣", isCorrect: false },
+          { text: "فُرضت 50 صلاة ثم خففها الله إلى 5 صلوات بأجر 50 صلاة", emoji: "🕌", isCorrect: true },
+          { text: "فُرضت صلاتان في الصباح والمساء فقط", emoji: "🌅", isCorrect: false }
+        ],
+        explanation: "من رحمة الله بنا وكرمه أننا نصلي 5 صلوات فقط في اليوم والليلة، ويكتب الله لنا أجر 50 صلاة كاملة!",
+        treasure: "اشكر الله على نعمة التيسير وحافظ على الصلوات الخمس كاملة لتحصل على أجر 50 صلاة."
+      },
+      {
+        id: 16,
+        topic: "كيفية الوضوء الصحيح",
+        type: "tf",
+        level: "easy",
+        question: "من الوضوء الصحيح أن نغسل أعضاء الوضوء بسرعة دون ترتيب، ونسرف في فتح صنبور الماء كثيراً.",
+        options: [
+          { text: "صح", emoji: "✅", isCorrect: false },
+          { text: "خطأ", emoji: "❌", isCorrect: true }
+        ],
+        explanation: "أحسنت! إسباغ الوضوء وإتقانه بالترتيب كما علمنا النبي ﷺ مع عدم الإسراف في الماء هو الوضوء الصحيح.",
+        treasure: "في وضوئك القادم، افتح صنبور الماء بهدوء ولا تسرف، وأتمّ غسل وجهك ويديك ورجليك بإتقان."
+      },
+      {
+        id: 17,
+        topic: "الطمأنينة في الصلاة",
+        type: "situation",
+        level: "easy",
+        question: "موقف في المدرسة: أراد صديقك أن ينهي صلاته بسرعة كبيرة جداً مثل نقر الديك ليذهب للعب. بماذا تنصحه؟",
+        options: [
+          { text: "أسابقه من ينتهي من الصلاة أولاً", emoji: "⏱️", isCorrect: false },
+          { text: "أقول له لا تركع ولا تسجد حتى تسرع أكثر", emoji: "⚡", isCorrect: false },
+          { text: "أنصحُه بالطمأنينة والهدوء في الركوع والسجود لأننا نناجي الله", emoji: "🤲", isCorrect: true }
+        ],
+        explanation: "الطمأنينة ركن أساسي في الصلاة! أن يأخذ كل عضو حقه في الركوع والسجود بهدوء وخشوع.",
+        treasure: "في صلاتك القادمة، سبّح في الركوع والسجود 3 مرات بهدوء وتأنٍّ، ولا تستعجل أبداً."
+      },
+      {
+        id: 18,
+        topic: "اتجاه القبلة",
+        type: "fill",
+        level: "easy",
+        sentenceBefore: "يتوجه المسلمون في كل مكان في العالم عند صلاتهم نحو",
+        sentenceAfter: "المشرفة في مكة المكرمة.",
+        options: [
+          { text: "المدرسة", emoji: "🏫", isCorrect: false },
+          { text: "الحديقة", emoji: "🌳", isCorrect: false },
+          { text: "الكعبة", emoji: "🕋", isCorrect: true }
+        ],
+        explanation: "الكعبة المشرفة هي قبلة المسلمين جميعاً، وتوحدنا في اتجاه واحد نحو بيت الله الحرام.",
+        treasure: "تأمل كيف يصلي ملايين المسلمين في كل بلاد الأرض متجهين نحو الكعبة المشرفة في صفوف منتظمة."
+      },
+      {
+        id: 19,
+        topic: "التشهد والصلاة الإبراهيمية",
+        type: "mcq",
+        level: "medium",
+        question: "في التشهد الأخير من الصلاة، بعد أن نقول (أشهد أن لا إله إلا الله وأشهد أن محمداً عبده ورسوله)، بماذا نختم التشهد؟",
+        options: [
+          { text: "نقرأ سورة الفاتحة مرة أخرى", emoji: "📖", isCorrect: false },
+          { text: "بالصلاة الإبراهيمية: اللهم صلِّ على محمد وعلى آل محمد كما صليت على إبراهيم...", emoji: "💚", isCorrect: true },
+          { text: "نسلّم فوراً دون الصلاة على النبي ﷺ", emoji: "👋", isCorrect: false }
+        ],
+        explanation: "نختم التشهد الأخير بالصلاة الإبراهيمية العظيمة التي نصلي فيها على نبينا محمد ﷺ وعلى نبينا إبراهيم عليه السلام.",
+        treasure: "اقرأ اليوم التشهد كاملاً إلى نهاية الصلاة الإبراهيمية بتأنٍّ وخشوع في صلاتك."
+      },
+      {
+        id: 20,
+        topic: "فضل المؤذنين",
+        type: "situation",
+        level: "medium",
+        question: "موقف جميل: سمعنا المؤذن يرفع الأذان بصوت عذب، فتذكرنا حديث النبي ﷺ: (أطول الناس أعناقاً يوم القيامة المؤذنون). كيف نشارك المؤذن الأجر؟",
+        options: [
+          { text: "نردد خلف المؤذن مثلما يقول، ثم نصلي على النبي ﷺ وندعو له بالوسيلة", emoji: "🕌", isCorrect: true },
+          { text: "نرفع صوت التلفاز عالياً وقت الأذان", emoji: "📺", isCorrect: false },
+          { text: "نتكلم ونضحك بصوت مرتفع أثناء الأذان", emoji: "🗣️", isCorrect: false }
+        ],
+        explanation: "من ردد خلف المؤذن من قلبه وختم بالصلاة على النبي ﷺ ودعاء الوسيلة وجبت له شفاعة النبي ﷺ ونال أجراً عظيماً.",
+        treasure: "عند سماع الأذان القادم، توقف عن الكلام وردّد مع المؤذن، ثم قل: (اللهم رب هذه الدعوة التامة...)."
+      }
+    ];
+
+    /* =========================================================================
+       3. حالة التطبيق والمتغيرات العامة
+       ========================================================================= */
+    let state = {
+      childName: 'بطل العقيدة',
+      avatar: '🦁',
+      avatarTitle: 'أسد شجاع',
+      currentIndex: 0,
+      score: 0,
+      answered: false,
+      currentShuffledOptions: [],
+      userAnswers: []
+    };
+
+    const PRAISE_PHRASES = [
+      "ممتاز يا بطل! 🌟",
+      "أحسنت يا نجم العقيدة! 🚀",
+      "رائع جداً! بارك الله فيك 👑",
+      "إجابة عبقرية وموفقة! ✨",
+      "ما شاء الله! بطل حقيقي 🎉"
+    ];
+
+    /* =========================================================================
+       4. دوال التفاعل والتنقل بين الشاشات
+       ========================================================================= */
+    function selectAvatar(emoji, title, btnEl) {
+      playClickSound();
+      state.avatar = emoji;
+      state.avatarTitle = title;
+      document.querySelectorAll('.avatar-btn').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const headerAvatar = document.getElementById('headerAvatar');
+      if (headerAvatar) headerAvatar.textContent = emoji;
+    }
+
+    function startQuiz() {
+      try {
+        initAudio();
+        playClickSound();
+        const inputEl = document.getElementById('childNameInput');
+        const inputVal = inputEl ? inputEl.value.trim() : '';
+        state.childName = inputVal !== '' ? inputVal : 'بطل العقيدة';
+        state.currentIndex = 0;
+        state.score = 0;
+        state.userAnswers = [];
+
+        // تحديث الشريط العلوي
+        document.getElementById('headerName').textContent = state.childName;
+        document.getElementById('headerAvatar').textContent = state.avatar;
+        document.getElementById('scoreDisplay').textContent = '0';
+        document.getElementById('progressContainer').classList.remove('hidden');
+        document.getElementById('starsBadge').classList.remove('hidden');
+
+        // تبديل الشاشات
+        document.getElementById('startScreen').classList.add('hidden');
+        document.getElementById('resultScreen').classList.add('hidden');
+        document.getElementById('quizScreen').classList.remove('hidden');
+
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Error starting quiz:', err);
+      }
+    }
+
+    function renderQuestion() {
+      state.answered = false;
+      const q = QUESTIONS[state.currentIndex];
+      const total = QUESTIONS.length;
+
+      // تحديث شريط التقدم
+      const num = state.currentIndex + 1;
+      const pct = Math.round((num / total) * 100);
+      document.getElementById('questionCounterText').textContent = `السؤال ${num} من ${total}`;
+      document.getElementById('progressPercentText').textContent = `${pct}%`;
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+      // إعادة تشغيل حركة البطاقة
+      const card = document.getElementById('questionCard');
+      card.classList.remove('animate-card-enter');
+      void card.offsetWidth;
+      card.classList.add('animate-card-enter');
+
+      // شارة نوع السؤال
+      const typeBadge = document.getElementById('qTypeBadge');
+      if (q.type === 'mcq') {
+        typeBadge.innerHTML = '🎯 اختر الإجابة الصحيحة';
+        typeBadge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-sky-100 text-sky-800 border-2 border-sky-200';
+      } else if (q.type === 'tf') {
+        typeBadge.innerHTML = '⚖️ صح أم خطأ';
+        typeBadge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-emerald-100 text-emerald-800 border-2 border-emerald-200';
+      } else if (q.type === 'fill') {
+        typeBadge.innerHTML = '🧩 أكمل الجملة بالبطاقة المناسبة';
+        typeBadge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-purple-100 text-purple-800 border-2 border-purple-200';
+      } else if (q.type === 'situation') {
+        typeBadge.innerHTML = '🏡 موقف من حياتي (ماذا أفعل؟)';
+        typeBadge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-orange-100 text-orange-800 border-2 border-orange-200';
+      }
+
+      // شارة مستوى الصعوبة
+      const levelBadge = document.getElementById('qLevelBadge');
+      if (q.level === 'easy') {
+        levelBadge.innerHTML = '🌟 سهل ومشجع';
+        levelBadge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-amber-100 text-amber-800 border-2 border-amber-200';
+      } else {
+        levelBadge.innerHTML = '🧠 فكّر بذكاء';
+        levelBadge.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base bg-purple-100 text-purple-800 border-2 border-purple-200';
+      }
+
+      // موضوع الدرس
+      document.getElementById('qTopicTag').textContent = `📚 موضوع: ${q.topic}`;
+
+      // عرض نص السؤال أو جملة أكمل الفراغ
+      const questionTextEl = document.getElementById('questionText');
+      if (q.type === 'fill') {
+        questionTextEl.innerHTML = `
+          ${q.sentenceBefore}
+          <span id="blankSlot" class="blank-slot">؟ ؟ ؟</span>
+          ${q.sentenceAfter}
+        `;
+      } else {
+        questionTextEl.textContent = q.question;
+      }
+
+      // بناء أزرار الخيارات مع خلط عشوائي حقيقي (Fisher-Yates Shuffle)
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      if (q.type === 'tf') {
+        optionsContainer.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+      } else if (q.type === 'fill') {
+        optionsContainer.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3.5';
+      } else {
+        optionsContainer.className = 'space-y-3.5';
+      }
+
+      // نسخ الخيارات وتتبع الصحيح عبر isCorrect
+      let displayOptions = q.options.map(opt => ({ ...opt }));
+
+      // خلط عشوائي (Fisher-Yates Shuffle) لجميع الأسئلة ما عدا (صح أم خطأ)
+      if (q.type !== 'tf') {
+        for (let i = displayOptions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [displayOptions[i], displayOptions[j]] = [displayOptions[j], displayOptions[i]];
+        }
+      }
+
+      state.currentShuffledOptions = displayOptions;
+
+      displayOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card w-full p-4 sm:p-5 text-right flex items-center gap-3.5 font-extrabold text-lg sm:text-xl text-slate-800 ${q.type === 'tf' || q.type === 'fill' ? 'justify-center text-center' : ''}`;
+        btn.innerHTML = `
+          <span class="text-2xl sm:text-3xl shrink-0">${opt.emoji}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = (e) => handleAnswer(idx, btn, e);
+        optionsContainer.appendChild(btn);
+      });
+
+      // إخفاء صندوق التغذية الراجعة
+      document.getElementById('feedbackBox').classList.add('hidden');
+    }
+
+    function handleAnswer(selectedIndex, clickedBtn, event) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = QUESTIONS[state.currentIndex];
+      const chosenOption = state.currentShuffledOptions[selectedIndex];
+      const correctOption = state.currentShuffledOptions.find(o => o.isCorrect);
+      const isCorrect = Boolean(chosenOption && chosenOption.isCorrect);
+      const allButtons = document.querySelectorAll('#optionsContainer button');
+
+      // إذا كان سؤال أكمل الجملة، انقل الكلمة بصرياً إلى الفراغ
+      if (q.type === 'fill') {
+        const blankSlot = document.getElementById('blankSlot');
+        if (blankSlot) {
+          blankSlot.textContent = chosenOption.text;
+          blankSlot.classList.add('filled');
+          blankSlot.classList.add(isCorrect ? 'filled-correct' : 'filled-wrong');
+        }
+      }
+
+      // تلوين الأزرار وتعطيلها بناءً على خاصية isCorrect
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const opt = state.currentShuffledOptions[idx];
+        if (opt && opt.isCorrect) {
+          btn.classList.add('option-correct');
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add('option-wrong');
+        } else {
+          btn.classList.add('option-dimmed');
+        }
+      });
+
+      // حفظ الإجابة للمراجعة
+      state.userAnswers.push({
+        questionObj: q,
+        selectedOption: chosenOption,
+        correctOption: correctOption,
+        isCorrect: isCorrect
+      });
+
+      // تحديث النتيجة والمؤثرات الصوتية والبصرية
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackIcon = document.getElementById('feedbackIcon');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackExp = document.getElementById('feedbackExplanation');
+
+      if (isCorrect) {
+        state.score++;
+        document.getElementById('scoreDisplay').textContent = state.score;
+        playSuccessSound();
+        spawnStarsEffect(event);
+
+        const praise = PRAISE_PHRASES[Math.floor(Math.random() * PRAISE_PHRASES.length)];
+        feedbackBox.className = 'mt-6 rounded-3xl p-5 sm:p-6 border-3 bg-emerald-50 border-emerald-300 text-emerald-950 animate-card-enter';
+        feedbackIcon.textContent = '🎉';
+        feedbackTitle.textContent = `${praise} يا ${state.childName}`;
+        feedbackTitle.className = 'text-xl sm:text-2xl font-black mb-1 text-emerald-700';
+        feedbackExp.textContent = q.explanation;
+      } else {
+        playGentleEncourageSound();
+        feedbackBox.className = 'mt-6 rounded-3xl p-5 sm:p-6 border-3 bg-orange-50 border-orange-300 text-orange-950 animate-card-enter';
+        feedbackIcon.textContent = '🤗';
+        feedbackTitle.textContent = `قريبة جداً يا ${state.childName}! المعلومة الصحيحة هي: (${correctOption.text})`;
+        feedbackTitle.className = 'text-xl sm:text-2xl font-black mb-1 text-orange-700';
+        feedbackExp.textContent = q.explanation;
+      }
+
+      document.getElementById('dailyTreasureText').textContent = q.treasure;
+
+      // نص زر التالي
+      const nextLabel = document.getElementById('nextBtnLabel');
+      if (state.currentIndex === QUESTIONS.length - 1) {
+        nextLabel.textContent = 'عرض نتيجتي وشهادة التفوق 🏆';
+      } else {
+        nextLabel.textContent = 'السؤال التالي';
+      }
+
+      feedbackBox.classList.remove('hidden');
+      setTimeout(() => {
+        feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    function nextQuestion() {
+      playClickSound();
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResults();
+      }
+    }
+
+    /* =========================================================================
+       5. تأثير النجوم المتطايرة عند الإجابة الصحيحة
+       ========================================================================= */
+    function spawnStarsEffect(event) {
+      const stars = ['⭐', '🌟', '✨', '💫'];
+      let originX = window.innerWidth / 2;
+      let originY = window.innerHeight / 2;
+
+      if (event && event.clientX && event.clientY) {
+        originX = event.clientX;
+        originY = event.clientY;
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-star';
+        el.textContent = stars[i % stars.length];
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        const angle = (Math.PI * 2 * i) / 12;
+        const dist = 70 + Math.random() * 90;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1150);
+      }
+    }
+
+    /* =========================================================================
+       6. شاشة النتيجة، الوسام، وتوليد شهادة التفوق على HTML5 Canvas
+       ========================================================================= */
+    function getMedalInfo(score) {
+      if (score >= 18) {
+        return { title: 'وسام بطل الإيمان والعقيدة 👑', badge: '👑' };
+      } else if (score >= 14) {
+        return { title: 'وسام نجم العقيدة المضيء 🌟', badge: '🌟' };
+      } else if (score >= 10) {
+        return { title: 'وسام الساعي للخير والمعرفة 🚀', badge: '🚀' };
+      } else {
+        return { title: 'وسام المثابر المحب لله ورسوله 💖', badge: '💖' };
+      }
+    }
+
+    function showResults() {
+      playCelebrationFanfare();
+      startConfetti();
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('progressContainer').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const medal = getMedalInfo(state.score);
+      document.getElementById('resultChildName').textContent = state.childName;
+      document.getElementById('resultChildAvatar').textContent = state.avatar;
+      document.getElementById('finalScoreText').textContent = state.score;
+      document.getElementById('medalTitleText').textContent = medal.title;
+
+      // التأكد من تحميل خط Cairo ثم رسم الشهادة
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          drawCertificateCanvas(medal);
+        });
+      } else {
+        setTimeout(() => drawCertificateCanvas(medal), 300);
+      }
+
+      buildReviewList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function drawCertificateCanvas(medal) {
+      const canvas = document.getElementById('certificateCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;  // 1200
+      const H = canvas.height; // 850
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+
+      // 1. خلفية متدرجة ناعمة مبهجة
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#F0F9FF');
+      bgGrad.addColorStop(0.5, '#FFFBEB');
+      bgGrad.addColorStop(1, '#ECFDF5');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. دوائر زخرفية شفافة في الخلفية
+      const decoCircles = [
+        { x: 120, y: 120, r: 90, c: 'rgba(14, 165, 233, 0.08)' },
+        { x: 1080, y: 130, r: 100, c: 'rgba(245, 158, 11, 0.1)' },
+        { x: 130, y: 730, r: 95, c: 'rgba(16, 185, 129, 0.09)' },
+        { x: 1070, y: 720, r: 85, c: 'rgba(139, 92, 246, 0.08)' }
+      ];
+      decoCircles.forEach(dc => {
+        ctx.beginPath();
+        ctx.arc(dc.x, dc.y, dc.r, 0, Math.PI * 2);
+        ctx.fillStyle = dc.c;
+        ctx.fill();
+      });
+
+      // 3. إطار خارجي ذهبي وأزرق سماوي بزوايا دائرية
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = '#0EA5E9';
+      roundRect(ctx, 28, 28, W - 56, H - 56, 36);
+      ctx.stroke();
+
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#F59E0B';
+      roundRect(ctx, 48, 48, W - 96, H - 96, 26);
+      ctx.stroke();
+
+      // 4. نجوم وأهلة زخرفية في الزوايا
+      ctx.font = '46px "Cairo", sans-serif';
+      ctx.fillText('🌟', 105, 115);
+      ctx.fillText('🌟', W - 105, 115);
+      ctx.fillText('🌙', 105, H - 85);
+      ctx.fillText('🕌', W - 105, H - 85);
+
+      // 5. شريط علوي لعنوان الدورة
+      fillRoundRect(ctx, W / 2 - 260, 78, 520, 52, 26, '#E0F2FE');
+      ctx.fillStyle = '#0369A1';
+      ctx.font = '800 24px "Cairo", sans-serif';
+      ctx.fillText('دورة العقيدة الإسلامية للأطفال', W / 2, 112);
+
+      // 6. عنوان الشهادة الرئيسي
+      ctx.fillStyle = '#D97706';
+      ctx.font = '900 58px "Cairo", sans-serif';
+      ctx.fillText('شهادة تفوق وتقدير 🌟', W / 2, 205);
+
+      // 7. عبارة التقديم
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 28px "Cairo", sans-serif';
+      ctx.fillText('يسرّ إدارة الدورة أن تمنح هذه الشهادة للبطل المتميز:', W / 2, 268);
+
+      // 8. صندوق اسم الطفل وأيقونته
+      fillRoundRect(ctx, W / 2 - 360, 295, 720, 105, 28, '#FFFFFF');
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#F59E0B';
+      roundRect(ctx, W / 2 - 360, 295, 720, 105, 28);
+      ctx.stroke();
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '900 48px "Cairo", sans-serif';
+      ctx.fillText(`${state.avatar} ${state.childName} ${state.avatar}`, W / 2, 364);
+
+      // 9. النتيجة والوسام المستحق
+      ctx.fillStyle = '#059669';
+      ctx.font = '800 32px "Cairo", sans-serif';
+      ctx.fillText(`لإتمامه تحدي العقيدة بنجاح وحصوله على (${state.score} من ${QUESTIONS.length}) نجمة ⭐`, W / 2, 462);
+
+      // شارة الوسام
+      fillRoundRect(ctx, W / 2 - 310, 490, 620, 72, 36, '#FEF3C7');
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#F59E0B';
+      roundRect(ctx, W / 2 - 310, 490, 620, 72, 36);
+      ctx.stroke();
+
+      ctx.fillStyle = '#92400E';
+      ctx.font = '900 32px "Cairo", sans-serif';
+      ctx.fillText(medal.title, W / 2, 537);
+
+      // 10. رسالة شكر وتقدير لولي الأمر
+      fillRoundRect(ctx, 130, 592, W - 260, 95, 22, '#F0FDF4');
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#6EE7B7';
+      roundRect(ctx, 130, 592, W - 260, 95, 22);
+      ctx.stroke();
+
+      ctx.fillStyle = '#065F46';
+      ctx.font = '800 24px "Cairo", sans-serif';
+      ctx.fillText('❤️ شكر وتقدير لولي الأمر الكريم ❤️', W / 2, 630);
+      ctx.font = '700 22px "Cairo", sans-serif';
+      ctx.fillText('تقديراً لمشاركة الأسرة الكريمة في غرس حب الله ورسوله في قلب بطلنا الصغير', W / 2, 668);
+
+      // 11. التاريخ والتوقيع في الأسفل
+      const today = new Date().toLocaleDateString('ar-EG', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 22px "Cairo", sans-serif';
+      ctx.fillText(`📅 التاريخ: ${today}`, W - 280, 755);
+      ctx.fillText('🏅 توقيع: معلم دورة العقيدة', 280, 755);
+    }
+
+    // دوال مساعدة لرسم المستطيلات دائرية الحواف على Canvas
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function fillRoundRect(ctx, x, y, w, h, r, color) {
+      roundRect(ctx, x, y, w, h, r);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    // تحميل الشهادة كصورة PNG
+    function downloadCertificate() {
+      playClickSound();
+      const canvas = document.getElementById('certificateCanvas');
+      const link = document.createElement('a');
+      const safeName = state.childName.replace(/\s+/g, '_');
+      link.download = `شهادة_بطل_العقيدة_${safeName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // مشاركة النتيجة عبر واتساب
+    function shareWhatsApp() {
+      playClickSound();
+      const medal = getMedalInfo(state.score);
+      const msg = `🌟 ما شاء الله تبارك الله! 🌟\nأتمّ بطلنا الصغير (${state.childName} ${state.avatar}) تحدي دورة *العقيدة الإسلامية للأطفال* وحصل على:\n⭐ النتيجة: ${state.score} من ${QUESTIONS.length}\n🏅 الوسام: ${medal.title}\nبارك الله فيه ونفع به الإسلام والمسلمين 🕌✨`;
+      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* =========================================================================
+       7. قسم مراجعة الأسئلة والكنوز الإيمانية
+       ========================================================================= */
+    function buildReviewList() {
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+
+      state.userAnswers.forEach((item, index) => {
+        const q = item.questionObj;
+        const userOpt = item.selectedOption;
+        const correctOpt = item.correctOption;
+        const questionDisplay = q.type === 'fill'
+          ? `${q.sentenceBefore} [${correctOpt.text}] ${q.sentenceAfter}`
+          : q.question;
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-4 sm:p-5 border-2 ${item.isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-orange-50/60 border-orange-200'}`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-black text-sky-800 text-sm sm:text-base">السؤال ${index + 1}: ${q.topic}</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-black ${item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}">
+              ${item.isCorrect ? 'إجابة صحيحة ⭐' : 'تحتاج مراجعة لطيفة 💡'}
+            </span>
+          </div>
+          <p class="font-extrabold text-slate-800 text-base sm:text-lg mb-3">${questionDisplay}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-base font-bold mb-3">
+            <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+              <span class="text-slate-500">إجابة البطل:</span>
+              <span class="${item.isCorrect ? 'text-emerald-700' : 'text-orange-700'}">${userOpt.emoji} ${userOpt.text}</span>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-emerald-200">
+              <span class="text-slate-500">الإجابة الصحيحة:</span>
+              <span class="text-emerald-700">${correctOpt.emoji} ${correctOpt.text}</span>
+            </div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm font-bold text-amber-950">
+            <strong>💡 كنز أطبقه اليوم:</strong> ${q.treasure}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleReviewSection() {
+      playClickSound();
+      const sec = document.getElementById('reviewSection');
+      sec.classList.toggle('hidden');
+      if (!sec.classList.contains('hidden')) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function restartQuiz() {
+      playClickSound();
+      stopConfetti();
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('reviewSection').classList.add('hidden');
+      document.getElementById('progressContainer').classList.add('hidden');
+      document.getElementById('starsBadge').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       8. محرك القصاصات الملونة (Confetti) لشاشة النتيجة
+       ========================================================================= */
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      const c = document.getElementById('confettiCanvas');
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+
+    function startConfetti() {
+      resizeConfettiCanvas();
+      const c = document.getElementById('confettiCanvas');
+      const colors = ['#0EA5E9', '#F59E0B', '#10B981', '#F97316', '#8B5CF6', '#EC4899'];
+      confettiParticles = [];
+
+      for (let i = 0; i < 120; i++) {
+        confettiParticles.push({
+          x: Math.random() * c.width,
+          y: Math.random() * c.height - c.height,
+          w: 8 + Math.random() * 8,
+          h: 10 + Math.random() * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2 + Math.random() * 3.5,
+          vx: -1.5 + Math.random() * 3,
+          rot: Math.random() * 360,
+          vRot: -4 + Math.random() * 8
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      animateConfetti();
+
+      // إيقاف تدريجي بعد 6 ثوانٍ ليبقى الأداء خفيفاً وسلساً
+      setTimeout(() => {
+        stopConfetti();
+      }, 6000);
+    }
+
+    function animateConfetti() {
+      const c = document.getElementById('confettiCanvas');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      confettiParticles.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.rot += p.vRot;
+
+        if (p.y > c.height) {
+          p.y = -20;
+          p.x = Math.random() * c.width;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      confettiAnimId = requestAnimationFrame(animateConfetti);
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const c = document.getElementById('confettiCanvas');
+      if (c) {
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+      }
+    }
+
+    // ربط الأحداث بعد تحميل الصفحة لضمان استجابة زر البدء فوراً
+    document.addEventListener('DOMContentLoaded', () => {
+      const startBtn = document.getElementById('startQuizBtn');
+      if (startBtn) {
+        startBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          startQuiz();
+        });
+      }
+
+      const nameInput = document.getElementById('childNameInput');
+      if (nameInput) {
+        nameInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            startQuiz();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
