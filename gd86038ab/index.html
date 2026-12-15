@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>اختبار غزوة أُحُد | صُحبة مع الرسول ﷺ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg-1:#031510; --em:#12805f; --em-2:#0f5b45; --em-3:#1a9d6e; --em-4:#34d399;
+    --gold:#d4af37; --gold-2:#f0c24b; --gold-3:#b8912a;
+    --cream:#fdf8ec; --cream-3:#ebe0c2; --muted:#5c7a70; --red:#d95555; --blue:#4a7fd4;
+    --shadow-xl:0 40px 100px rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.3);
+    --shadow-gold:0 20px 50px rgba(212,175,55,.35);
+  }
+  html,body{height:100%}
+  body{
+    font-family:'Tajawal',system-ui,-apple-system,sans-serif;
+    background:var(--bg-1); min-height:100vh; color:#0d1f18;
+    display:flex; justify-content:center; align-items:flex-start;
+    padding:0 0 40px; overflow-x:hidden; position:relative;
+  }
+  .bg-base{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, #12805f 0%, transparent 55%),
+      radial-gradient(900px 500px at 10% 110%, #0f5b45 0%, transparent 50%),
+      linear-gradient(160deg,#031510 0%,#06281f 40%,#0a3d2e 100%);
+  }
+  .bg-noise{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    opacity:.35; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  .bg-vignette{
+    position:fixed; inset:0; z-index:2; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.55) 100%);
+  }
+  #ambientCanvas{position:fixed; inset:0; z-index:3; pointer-events:none}
+  .app{width:100%; max-width:860px; position:relative; z-index:10; padding:16px}
+  .screen{display:none; animation:screenIn .65s cubic-bezier(.16,1,.3,1) both}
+  .screen.active{display:block}
+  @keyframes screenIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+  .hero-scene{
+    position:relative; border-radius:32px; overflow:hidden;
+    height:340px; margin-bottom:-70px;
+    box-shadow:0 40px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(212,175,55,.25);
+    border:1px solid rgba(212,175,55,.35);
+  }
+  .hero-svg{width:100%; height:100%; display:block}
+  .hero-overlay{
+    position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, transparent 0%, transparent 45%, rgba(3,21,16,.85) 100%);
+  }
+  .star{animation:twinkle 3.5s ease-in-out infinite}
+  .star.s2{animation-delay:.4s}.star.s3{animation-delay:.8s}
+  .star.s4{animation-delay:1.2s}.star.s5{animation-delay:1.6s}
+  .star.s6{animation-delay:2s}.star.s7{animation-delay:2.4s}
+  .star.s8{animation-delay:2.8s}.star.s9{animation-delay:.7s}
+  .star.s10{animation-delay:1.5s}.star.s11{animation-delay:2.2s}
+  @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+  .moon-glow{animation:moonPulse 4s ease-in-out infinite}
+  @keyframes moonPulse{0%,100%{opacity:.85; transform:scale(1)}50%{opacity:1; transform:scale(1.06)}}
+  .window{animation:windowFlicker 3s ease-in-out infinite}
+  .window.w2{animation-delay:.6s}.window.w3{animation-delay:1.2s}
+  @keyframes windowFlicker{0%,100%{opacity:.9}50%{opacity:.55}}
+  .flag{animation:flagWave 3.5s ease-in-out infinite; transform-origin:left center}
+  .flag.f2{animation-delay:.5s}.flag.f3{animation-delay:1s}
+  @keyframes flagWave{0%,100%{transform:skewY(0deg) scaleX(1)}50%{transform:skewY(-4deg) scaleX(1.05)}}
+  .archer{animation:archerSway 4s ease-in-out infinite}
+  .archer.a2{animation-delay:.5s}.archer.a3{animation-delay:1s}
+  .archer.a4{animation-delay:1.5s}.archer.a5{animation-delay:2s}
+  @keyframes archerSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+
+  .start-card{
+    position:relative; z-index:3;
+    background:linear-gradient(160deg,#fffdf7 0%,var(--cream) 55%,var(--cream-3) 100%);
+    border-radius:32px;
+    box-shadow:var(--shadow-xl), inset 0 0 0 1px rgba(212,175,55,.15);
+    padding:36px 30px 30px; border:1px solid rgba(212,175,55,.4);
+  }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 20px; border-radius:999px;
+    background:linear-gradient(135deg,var(--em-2),var(--em));
+    color:#fff; font-weight:800; font-size:.86rem;
+    box-shadow:0 12px 28px rgba(15,118,110,.35), inset 0 1px 0 rgba(255,255,255,.2);
+    position:relative; overflow:hidden; font-family:'Reem Kufi',serif;
+  }
+  .hero-badge::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+    transform:translateX(-100%); animation:sheen 3.5s ease-in-out infinite;
+  }
+  @keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  h1{
+    font-family:'Reem Kufi',serif; font-size:2.4rem; font-weight:700;
+    line-height:1.25; color:var(--em-2); letter-spacing:-.5px; margin-top:14px;
+  }
+  .hero-sub{margin-top:8px; color:var(--muted); font-weight:600; font-size:1rem; line-height:1.8}
+  .divider-el{display:flex; align-items:center; justify-content:center; gap:12px; margin:22px 0 6px}
+  .divider-el .ln{flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),transparent)}
+  .divider-el .dm{width:9px; height:9px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 12px rgba(212,175,55,.7)}
+
+  .intro{
+    margin-top:18px; font-size:.98rem; line-height:2; color:#28503f;
+    background:linear-gradient(135deg,#f0f9f5,#e8f6f0);
+    border-right:4px solid var(--em); padding:16px 20px; border-radius:16px; text-align:right;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .facts{list-style:none; margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .fact{
+    display:flex; align-items:center; gap:10px;
+    background:#fff; border:1px solid #e3efe9; border-radius:14px;
+    padding:12px 14px; font-size:.86rem; font-weight:700; color:#1a3d2e;
+    transition:.3s; box-shadow:0 2px 6px rgba(0,0,0,.04);
+  }
+  .fact:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(18,128,95,.15); border-color:var(--em-4)}
+  .fact .ico{flex:0 0 34px; height:34px; display:grid; place-items:center; background:linear-gradient(135deg,#f0f9f5,#d7f5e8); border-radius:10px; font-size:1.1rem}
+
+  .name-field{margin-top:22px}
+  .name-field label{display:flex; align-items:center; gap:8px; font-weight:800; color:var(--em-2); margin-bottom:10px; font-size:.98rem}
+  .name-field label::before{content:'✍️'}
+  .name-field input{
+    width:100%; padding:16px 18px; border-radius:16px;
+    border:2px solid #cfe6dd; background:#fff; font-family:inherit;
+    font-size:1.06rem; font-weight:700; color:var(--em-2); outline:none; transition:.25s;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.03);
+  }
+  .name-field input:focus{border-color:var(--em); box-shadow:0 0 0 4px rgba(18,128,95,.18)}
+  .name-field input::placeholder{color:#9db8ae; font-weight:500}
+  .error{color:var(--red); font-size:.86rem; font-weight:700; margin-top:8px; display:none; padding:9px 13px; background:#fdeaea; border-radius:10px; border-right:3px solid var(--red)}
+  .error.show{display:block; animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  .btn{
+    font-family:'Tajawal',sans-serif; font-weight:800; font-size:.98rem;
+    border:none; border-radius:16px; padding:16px 24px; cursor:pointer;
+    transition:transform .15s, box-shadow .25s, filter .2s;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; margin-top:12px; position:relative; overflow:hidden; letter-spacing:.2px;
+  }
+  .btn::before{
+    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+    transition:left .7s ease; pointer-events:none;
+  }
+  .btn:hover::before{left:100%}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(135deg,var(--em-2),var(--em)); color:#fff; box-shadow:0 14px 30px rgba(18,128,95,.4), inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn.primary:hover{filter:brightness(1.1)}
+  .btn.primary:disabled{background:linear-gradient(135deg,#c7d8d2,#d5e3dd); box-shadow:none; cursor:not-allowed; filter:none}
+  .btn.gold{background:linear-gradient(135deg,var(--gold-3) 0%,var(--gold) 50%,var(--gold-2) 100%); color:#3d2f00; box-shadow:var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,.4)}
+  .btn.green{background:linear-gradient(135deg,#128C7E,#25D366); color:#fff; box-shadow:0 14px 30px rgba(37,211,102,.35), inset 0 1px 0 rgba(255,255,255,.2)}
+  .btn.ghost{background:rgba(255,255,255,.9); color:var(--em-2); border:2px solid #cfe6dd}
+  .btn.ghost:hover{border-color:var(--em); background:#fff; box-shadow:0 8px 20px rgba(18,128,95,.15)}
+  .hidden{display:none !important}
+
+  .quiz-header{
+    background:rgba(3,21,16,.55); backdrop-filter:blur(20px);
+    border-radius:22px; padding:16px 18px; margin-bottom:16px;
+    border:1px solid rgba(212,175,55,.28);
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+  }
+  .progress-track{height:14px; background:rgba(0,0,0,.35); border-radius:999px; overflow:hidden; box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+  .progress-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg,var(--em-4) 0%,var(--gold-2) 100%);
+    border-radius:999px; transition:width .6s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 0 20px rgba(240,194,75,.8);
+    position:relative;
+  }
+  .progress-fill::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+    background-size:200% 100%; animation:shimmer 2.5s linear infinite;
+  }
+  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .progress-info{display:flex; justify-content:space-between; align-items:center; margin-top:12px; color:#d9f2e8; font-weight:700; font-size:.86rem}
+  .progress-info .qn{color:var(--gold-2); font-weight:900; text-shadow:0 0 14px rgba(240,194,75,.7); font-family:'Reem Kufi',serif; font-size:1rem}
+  .info-badges{display:inline-flex; gap:6px; align-items:center}
+  .qs{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(212,175,55,.2); padding:5px 14px; border-radius:999px;
+    color:var(--gold-2); font-weight:800;
+    border:1px solid rgba(212,175,55,.4); font-size:.85rem;
+  }
+  .qs.streak{
+    background:linear-gradient(135deg,#ff6b35,#ff4500);
+    border-color:rgba(255,69,0,.6); color:#fff;
+    box-shadow:0 4px 14px rgba(255,69,0,.45);
+    animation:streakPop .5s cubic-bezier(.2,1.6,.5,1);
+  }
+  @keyframes streakPop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+  .question-card{
+    background:linear-gradient(160deg,#fffdf7 0%,var(--cream) 60%,var(--cream-3) 100%);
+    border-radius:28px; box-shadow:var(--shadow-xl), inset 0 0 0 1px rgba(212,175,55,.15);
+    padding:28px 24px; border:1px solid rgba(212,175,55,.35); position:relative; overflow:hidden;
+  }
+  .question-card::before{
+    content:''; position:absolute; inset:8px; border-radius:22px;
+    border:1px dashed rgba(212,175,55,.22); pointer-events:none;
+  }
+  .badges{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; position:relative; z-index:2}
+  .badge{
+    padding:7px 14px; border-radius:999px; font-size:.8rem; font-weight:800;
+    display:inline-flex; align-items:center; gap:6px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08); border:1px solid transparent;
+  }
+  .badge.easy{background:linear-gradient(135deg,#e0f7ec,#c9f0dd); color:#0b7a4b; border-color:#a8e3c4}
+  .badge.medium{background:linear-gradient(135deg,#fff5d9,#ffe9b0); color:#8a6100; border-color:#f0d98a}
+  .badge.hard{background:linear-gradient(135deg,#fde4e4,#fbcaca); color:#a32b2b; border-color:#f0b0b0}
+  .badge.type{background:linear-gradient(135deg,#e6f0ff,#d4e3fa); color:#2a4d8f; border-color:#b8cff0}
+  .badge.type.scenario{background:linear-gradient(135deg,#fdf0d0,#f9e0a8); color:#8a5a00; border-color:var(--gold); box-shadow:0 6px 16px rgba(212,175,55,.35)}
+  .badge .ico{font-size:.95rem; line-height:1}
+
+  .q-text{
+    font-size:1.2rem; font-weight:800; line-height:1.95; color:var(--em-2);
+    margin-bottom:8px; padding-right:20px; position:relative; z-index:2;
+  }
+  .q-text::before{
+    content:''; position:absolute; right:0; top:8px; bottom:8px; width:4px; border-radius:2px;
+    background:linear-gradient(180deg,var(--gold),var(--em));
+  }
+  .scenario-text{
+    background:linear-gradient(135deg,#fffaf0,#fdf0d0); border-right:5px solid var(--gold);
+    padding:16px 20px; border-radius:16px; font-weight:700; line-height:2.05;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 14px rgba(212,175,55,.18); position:relative;
+  }
+  .scenario-text::before{
+    content:'🌟'; position:absolute; top:-12px; right:16px; background:var(--gold);
+    width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+    font-size:.9rem; box-shadow:0 4px 12px rgba(212,175,55,.55);
+  }
+
+  .options{display:flex; flex-direction:column; gap:12px; margin:24px 0 6px; position:relative; z-index:2}
+  .option{
+    font-family:'Tajawal',sans-serif; text-align:right; cursor:pointer;
+    padding:16px 20px; border-radius:18px;
+    border:2px solid #d9e8e3; background:#f7fbfa;
+    font-size:1.02rem; font-weight:700; color:#14493a;
+    display:flex; align-items:center; gap:14px;
+    transition:all .25s cubic-bezier(.4,0,.2,1);
+    width:100%; position:relative; overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);
+    animation:optIn .4s ease both;
+  }
+  .option:nth-child(1){animation-delay:.04s}
+  .option:nth-child(2){animation-delay:.08s}
+  .option:nth-child(3){animation-delay:.12s}
+  .option:nth-child(4){animation-delay:.16s}
+  @keyframes optIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+  .option .num{
+    flex:0 0 34px; height:34px; border-radius:50%;
+    display:grid; place-items:center; font-size:.9rem; font-weight:900;
+    background:linear-gradient(135deg,#e4f2ec,#d0e9e0); color:var(--em);
+    transition:.25s; box-shadow:inset 0 1px 2px rgba(0,0,0,.06);
+  }
+  .option .label{flex:1; line-height:1.7}
+  .option:hover:not(.locked){border-color:var(--em-4); background:#eefaf5; transform:translateX(-6px); box-shadow:0 10px 26px rgba(18,128,95,.18)}
+  .option:hover:not(.locked) .num{background:linear-gradient(135deg,var(--em),var(--em-3)); color:#fff}
+  .option.selected{border-color:var(--em); background:#e6f7f1; box-shadow:0 8px 22px rgba(15,118,110,.2)}
+  .option.selected .num{background:linear-gradient(135deg,var(--em-2),var(--em-3)); color:#fff; box-shadow:0 4px 12px rgba(18,128,95,.45)}
+  .option.correct{border-color:var(--em-4); background:linear-gradient(135deg,#d7f5e8,#c2eedb); box-shadow:0 10px 28px rgba(18,128,95,.35); animation:correctPop .6s ease}
+  .option.correct .num{background:var(--em-4); color:#fff; box-shadow:0 4px 14px rgba(52,211,153,.55)}
+  .option.correct::after{content:'✓'; position:absolute; left:18px; top:50%; transform:translateY(-50%); font-size:1.5rem; color:var(--em-4); font-weight:900; animation:checkPop .4s cubic-bezier(.2,1.6,.5,1)}
+  @keyframes correctPop{0%{transform:scale(1)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+  @keyframes checkPop{from{transform:translateY(-50%) scale(0) rotate(-45deg)}to{transform:translateY(-50%) scale(1) rotate(0)}}
+  .option.wrong{border-color:var(--red); background:linear-gradient(135deg,#fdeaea,#fbd5d5); animation:wrongShake .5s}
+  .option.wrong .num{background:var(--red); color:#fff}
+  .option.wrong::after{content:'✗'; position:absolute; left:18px; top:50%; transform:translateY(-50%); font-size:1.5rem; color:var(--red); font-weight:900}
+  @keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .option.locked{cursor:default; transform:none !important}
+
+  .options.tf{flex-direction:row; gap:14px}
+  .options.tf .option{flex:1; justify-content:center; font-size:1.35rem; padding:26px 12px; font-weight:900; border-radius:22px}
+  .options.tf .option .num{display:none}
+  .options.tf .option::after{display:none}
+
+  .options.fill{flex-direction:row; flex-wrap:wrap; gap:12px}
+  .options.fill .option{flex:1 1 140px; justify-content:center; background:linear-gradient(135deg,#fff8e1,#fdf0c8); border-color:#f0d98a; color:#6b5200; font-size:1.06rem; padding:20px 14px}
+  .options.fill .option .num{display:none}
+  .options.fill .option::after{display:none}
+  .options.fill .option:hover:not(.locked){background:linear-gradient(135deg,#fdf0c8,#f9e0a8); border-color:var(--gold); box-shadow:0 10px 26px rgba(212,175,55,.28)}
+  .options.fill .option.selected{background:linear-gradient(135deg,var(--gold),var(--gold-2)); color:#3d2f00; border-color:var(--gold-3)}
+
+  /* ✅ إصلاح رئيسي: padding-right = 46px للإيموجي */
+  .feedback{display:none; margin-top:18px; animation:fbIn .45s cubic-bezier(.4,0,.2,1) both; position:relative; z-index:2}
+  .feedback.show{display:block}
+  @keyframes fbIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+  .fb-head{display:flex; align-items:center; gap:12px; font-weight:900; font-size:1.06rem; margin-bottom:12px; padding:13px 16px; border-radius:14px}
+  .fb-head.ok{color:#0b7a4b; background:linear-gradient(135deg,#e8f9f0,#d0f0e0); border-right:4px solid var(--em-4)}
+  .fb-head.no{color:#a32b2b; background:linear-gradient(135deg,#fdeaea,#fbd5d5); border-right:4px solid var(--red)}
+  .fb-head .ico{font-size:1.5rem; line-height:1; animation:popIcon .5s cubic-bezier(.2,1.6,.5,1)}
+  @keyframes popIcon{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
+
+  .fb-explain{
+    background:linear-gradient(135deg,#f2f9f6,#e8f3ee);
+    border-radius:16px;
+    padding:16px 46px 16px 18px;
+    line-height:2.05; font-size:.96rem; color:#22483a;
+    border:1px solid #dcece5;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+    position:relative;
+  }
+  .fb-explain::before{
+    content:'📘'; position:absolute; right:12px; top:14px;
+    font-size:1rem; line-height:1;
+  }
+
+  .fb-apply{
+    margin-top:12px;
+    padding:16px 46px 16px 18px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#fff8e1,#fdf0d0);
+    border-right:5px solid var(--gold);
+    line-height:2.05; font-size:.94rem; color:#5a4500; font-weight:600;
+    box-shadow:0 4px 14px rgba(212,175,55,.18), inset 0 1px 0 rgba(255,255,255,.8);
+    position:relative;
+  }
+  .fb-apply::before{
+    content:'💡'; position:absolute; right:12px; top:14px;
+    font-size:1.1rem; line-height:1;
+  }
+  .fb-apply strong{color:#8a5a00; font-weight:900}
+
+  .result-card{
+    text-align:center; position:relative; overflow:hidden;
+    background:linear-gradient(160deg,#fffdf7 0%,var(--cream) 60%,var(--cream-3) 100%);
+    border-radius:32px; padding:40px 26px 30px;
+    box-shadow:var(--shadow-xl), inset 0 0 0 1px rgba(212,175,55,.15);
+    border:1px solid rgba(212,175,55,.4);
+  }
+  .result-rays{
+    position:absolute; top:40px; left:50%; transform:translateX(-50%);
+    width:380px; height:380px; pointer-events:none;
+    background:conic-gradient(from 0deg, transparent 0deg, rgba(212,175,55,.15) 15deg, transparent 30deg, transparent 60deg, rgba(212,175,55,.15) 75deg, transparent 90deg, transparent 120deg, rgba(212,175,55,.15) 135deg, transparent 150deg, transparent 180deg, rgba(212,175,55,.15) 195deg, transparent 210deg, transparent 240deg, rgba(212,175,55,.15) 255deg, transparent 270deg, transparent 300deg, rgba(212,175,55,.15) 315deg, transparent 330deg, transparent 360deg);
+    border-radius:50%; animation:spinSlow 40s linear infinite; opacity:.85;
+  }
+  @keyframes spinSlow{to{transform:translateX(-50%) rotate(360deg)}}
+
+  .medal-wrap{position:relative; z-index:2; display:inline-block; animation:medalIn .7s cubic-bezier(.2,1.6,.5,1) both; margin-bottom:8px}
+  @keyframes medalIn{from{transform:scale(0) rotate(-45deg); opacity:0}to{transform:scale(1) rotate(0); opacity:1}}
+  .medal{width:190px; height:240px; display:block; filter:drop-shadow(0 12px 30px rgba(212,175,55,.45))}
+  .medal-swing{animation:medalSwing 4s ease-in-out infinite; transform-origin:center top}
+  @keyframes medalSwing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+  .result-title{font-family:'Reem Kufi',serif; font-size:1.85rem; font-weight:700; color:var(--em-2); margin-top:6px; position:relative; z-index:2}
+  .result-sub{color:var(--muted); font-weight:600; margin-top:8px; font-size:.96rem; position:relative; z-index:2}
+
+  .score-box{
+    position:relative; z-index:2; margin:24px auto 12px;
+    display:inline-flex; align-items:center; gap:18px;
+    background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(253,248,236,.9));
+    padding:18px 32px; border-radius:22px;
+    border:1px solid rgba(212,175,55,.35);
+    box-shadow:0 12px 32px rgba(212,175,55,.18);
+    backdrop-filter:blur(10px);
+  }
+  .score-block{text-align:center}
+  .score-block .v{
+    font-family:'Reem Kufi',serif; font-size:2.6rem; font-weight:700; line-height:1;
+    background:linear-gradient(135deg,var(--em-2),var(--em-3));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .score-block .l{font-size:.76rem; font-weight:700; color:var(--muted); margin-top:4px; letter-spacing:.3px}
+  .score-sep{width:1px; height:46px; background:rgba(212,175,55,.4)}
+
+  .badge-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    margin:18px auto 10px; padding:14px 28px; border-radius:999px;
+    background:linear-gradient(135deg,var(--gold-3) 0%,var(--gold) 50%,var(--gold-2) 100%);
+    color:#3d2f00; font-weight:900; font-size:1.04rem;
+    box-shadow:0 14px 34px rgba(212,175,55,.5), inset 0 1px 0 rgba(255,255,255,.45);
+    position:relative; overflow:hidden; z-index:2; font-family:'Reem Kufi',serif;
+  }
+  .badge-pill::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+    transform:translateX(-100%); animation:sheen 3s ease-in-out infinite;
+  }
+  .badge-message{color:var(--muted); font-weight:600; margin-top:12px; font-size:.94rem; line-height:1.95; padding:0 12px; position:relative; z-index:2}
+
+  .certificate-preview{
+    margin:24px auto 8px; max-width:100%; border-radius:18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.35), 0 0 0 1px rgba(212,175,55,.4);
+    display:block; position:relative; z-index:2;
+  }
+
+  .review-card{
+    background:linear-gradient(160deg,#fffdf7 0%,var(--cream) 60%,var(--cream-3) 100%);
+    border-radius:28px; padding:28px 24px;
+    box-shadow:var(--shadow-xl), inset 0 0 0 1px rgba(212,175,55,.15);
+    border:1px solid rgba(212,175,55,.35);
+  }
+  .review-card h2{font-family:'Reem Kufi',serif; font-size:1.5rem; color:var(--em-2); margin-bottom:6px}
+  .review-card .subtitle{color:var(--muted); font-weight:600; font-size:.9rem; margin-bottom:18px}
+  .review-item{background:#fff; border:1px solid #e3efe9; border-radius:18px; padding:18px; margin-bottom:14px; box-shadow:0 4px 12px rgba(0,0,0,.03)}
+  .review-item .rq{font-weight:800; color:var(--em-2); line-height:1.95; margin-bottom:12px; font-size:.98rem; padding-right:14px; border-right:3px solid var(--gold)}
+  .review-item .rq .rn{color:var(--gold-3); font-weight:900; font-family:'Reem Kufi',serif}
+  .r-ans{font-weight:700; font-size:.9rem; padding:10px 14px; border-radius:12px; margin-bottom:8px; display:flex; gap:10px; align-items:flex-start; line-height:1.8}
+  .r-ans.you-ok{background:#e8f9f0; color:#0b7a4b; border-right:4px solid var(--em-4)}
+  .r-ans.you-no{background:#fdeaea; color:#a32b2b; border-right:4px solid var(--red)}
+  .r-ans.the-right{background:#eef6ff; color:#2a4d8f; border-right:4px solid var(--blue)}
+  .r-exp{font-size:.9rem; line-height:2; color:#31584a; margin-top:10px; padding:12px 14px; background:linear-gradient(135deg,#f2f9f6,#e8f3ee); border-radius:12px}
+  .r-app{margin-top:10px; padding:13px 16px; border-radius:12px; background:linear-gradient(135deg,#fff8e1,#fdf0d0); border-right:4px solid var(--gold); font-size:.88rem; line-height:2; color:#5a4500; font-weight:600}
+
+  .toast{
+    position:fixed; bottom:24px; left:50%;
+    transform:translateX(-50%) translateY(140px);
+    background:linear-gradient(135deg,var(--em-2),var(--em));
+    color:#fff; padding:14px 26px; border-radius:999px;
+    font-weight:700; font-size:.94rem; z-index:99;
+    transition:transform .45s cubic-bezier(.4,0,.2,1), background .4s;
+    box-shadow:0 18px 44px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25);
+    border:1px solid rgba(212,175,55,.35); text-align:center;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast.milestone{
+    background:linear-gradient(135deg,#d4af37,#f0c24b);
+    color:#3d2f00; border-color:rgba(255,255,255,.5);
+    font-size:1rem; font-weight:900;
+    box-shadow:0 18px 44px rgba(212,175,55,.5);
+  }
+
+  #confettiCanvas{position:fixed; inset:0; pointer-events:none; z-index:90}
+
+  @media (max-width:640px){
+    .app{padding:12px}
+    .hero-scene{height:260px; margin-bottom:-50px; border-radius:24px}
+    .start-card{padding:28px 20px 24px; border-radius:26px}
+    h1{font-size:1.85rem}
+    .facts{grid-template-columns:1fr}
+    .question-card, .review-card{padding:22px 18px; border-radius:24px}
+    .q-text{font-size:1.05rem; padding-right:16px}
+    .option{font-size:.94rem; padding:14px 16px}
+    .options.tf .option{font-size:1.15rem; padding:20px 8px}
+    .medal{width:150px; height:190px}
+    .result-card{padding:30px 18px 24px; border-radius:26px}
+    .result-title{font-size:1.55rem}
+    .score-block .v{font-size:2rem}
+    .score-box{padding:14px 22px; gap:14px}
+    .badge-pill{font-size:.92rem; padding:12px 22px}
+    .btn{font-size:.92rem; padding:14px 18px}
+    .result-rays{width:300px; height:300px; top:30px}
+    .fb-explain{padding:14px 42px 14px 16px; font-size:.9rem}
+    .fb-apply{padding:14px 42px 14px 16px; font-size:.88rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-base"></div>
+<div class="bg-noise"></div>
+<div class="bg-vignette"></div>
+<canvas id="ambientCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>
+
+<main class="app">
+
+  <section id="startScreen" class="screen active">
+    <div class="hero-scene">
+      <svg class="hero-svg" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#031510"/>
+            <stop offset="45%" stop-color="#0a2a1e"/>
+            <stop offset="100%" stop-color="#0f4533"/>
+          </linearGradient>
+          <radialGradient id="moonGlow" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#f0d68a" stop-opacity=".95"/>
+            <stop offset="45%" stop-color="#d4af37" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a3d2e"/>
+            <stop offset="100%" stop-color="#0a1f1a"/>
+          </linearGradient>
+          <linearGradient id="mtnMain" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f4533"/>
+            <stop offset="100%" stop-color="#031510"/>
+          </linearGradient>
+          <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c24b"/>
+            <stop offset="100%" stop-color="#d4af37"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="460" fill="url(#sky)"/>
+        <g fill="#f0d68a">
+          <circle cx="80" cy="55" r="1.3" class="star"/>
+          <circle cx="200" cy="38" r="1" class="star s2"/>
+          <circle cx="320" cy="68" r="1.5" class="star s3"/>
+          <circle cx="450" cy="48" r="1" class="star s4"/>
+          <circle cx="580" cy="78" r="1.4" class="star s5"/>
+          <circle cx="700" cy="42" r="1.5" class="star s6"/>
+          <circle cx="820" cy="72" r="1.1" class="star s7"/>
+          <circle cx="150" cy="120" r="1" class="star s8"/>
+          <circle cx="400" cy="128" r="1.2" class="star s9"/>
+          <circle cx="600" cy="112" r="1.4" class="star s10"/>
+          <circle cx="780" cy="140" r="1" class="star s11"/>
+          <circle cx="260" cy="180" r=".9" class="star s3"/>
+          <circle cx="520" cy="160" r="1.1" class="star s6"/>
+        </g>
+        <g class="moon-glow">
+          <circle cx="720" cy="110" r="80" fill="url(#moonGlow)"/>
+          <path d="M 720 65 A 48 48 0 1 0 720 155 A 38 38 0 1 1 720 65 Z" fill="#f0d68a"/>
+        </g>
+        <path d="M 0 320 L 70 260 L 150 285 L 250 225 L 330 275 L 430 235 L 530 275 L 630 245 L 750 285 L 900 255 L 900 460 L 0 460 Z" fill="url(#mtnFar)" opacity=".45"/>
+        <path d="M 380 460 L 470 290 L 540 305 L 610 245 L 690 315 L 810 295 L 900 460 Z" fill="url(#mtnMain)"/>
+        <g fill="#031510">
+          <g class="archer"><circle cx="515" cy="292" r="3.5"/><rect x="512" y="296" width="6" height="13"/><line x1="512" y1="302" x2="506" y2="300" stroke="#031510" stroke-width="2"/></g>
+          <g class="archer a2"><circle cx="545" cy="298" r="3.5"/><rect x="542" y="302" width="6" height="13"/><line x1="542" y1="308" x2="536" y2="306" stroke="#031510" stroke-width="2"/></g>
+          <g class="archer a3"><circle cx="575" cy="288" r="3.5"/><rect x="572" y="292" width="6" height="13"/><line x1="572" y1="298" x2="566" y2="296" stroke="#031510" stroke-width="2"/></g>
+          <g class="archer a4"><circle cx="605" cy="270" r="3.5"/><rect x="602" y="274" width="6" height="13"/><line x1="602" y1="280" x2="596" y2="278" stroke="#031510" stroke-width="2"/></g>
+          <g class="archer a5"><circle cx="635" cy="278" r="3.5"/><rect x="632" y="282" width="6" height="13"/><line x1="632" y1="288" x2="626" y2="286" stroke="#031510" stroke-width="2"/></g>
+        </g>
+        <g transform="translate(50, 260)" fill="#031510">
+          <rect x="20" y="30" width="14" height="70"/>
+          <path d="M 20 30 L 27 15 L 34 30 Z"/>
+          <circle cx="27" cy="12" r="2.8" fill="#f0d68a"/>
+          <rect x="146" y="30" width="14" height="70"/>
+          <path d="M 146 30 L 153 15 L 160 30 Z"/>
+          <circle cx="153" cy="12" r="2.8" fill="#f0d68a"/>
+          <path d="M 50 100 Q 50 45 90 45 Q 130 45 130 100 Z"/>
+          <circle cx="90" cy="38" r="4" fill="#f0d68a"/>
+          <rect x="40" y="100" width="100" height="60"/>
+          <rect x="55" y="115" width="12" height="22" fill="url(#windowGlow)" opacity=".85" class="window"/>
+          <rect x="80" y="115" width="12" height="22" fill="url(#windowGlow)" opacity=".85" class="window w2"/>
+          <rect x="105" y="115" width="12" height="22" fill="url(#windowGlow)" opacity=".85" class="window w3"/>
+          <path d="M 82 160 L 82 135 Q 90 128 98 135 L 98 160 Z" fill="#f0c24b" opacity=".65"/>
+        </g>
+        <g transform="translate(840, 330)" fill="#031510">
+          <path d="M 0 40 Q -2 0 0 -30 L 3 -30 Q 5 0 3 40 Z"/>
+          <path d="M 1 -30 Q -25 -35 -35 -15 Q -20 -25 1 -25 Z"/>
+          <path d="M 1 -30 Q 25 -35 35 -15 Q 20 -25 1 -25 Z"/>
+          <path d="M 1 -30 Q -18 -50 -30 -40 Q -15 -35 1 -28 Z"/>
+          <path d="M 1 -30 Q 18 -50 30 -40 Q 15 -35 1 -28 Z"/>
+          <path d="M 1 -30 Q 0 -55 -8 -60 Q 3 -48 3 -30 Z"/>
+        </g>
+        <g stroke="#031510" stroke-width="3" fill="none">
+          <line x1="160" y1="460" x2="155" y2="350"/>
+          <line x1="230" y1="460" x2="235" y2="345"/>
+          <line x1="700" y1="460" x2="710" y2="358"/>
+        </g>
+        <g fill="#d4af37" opacity=".75">
+          <path d="M 155 350 L 195 358 L 155 366 Z" class="flag"/>
+          <path d="M 235 345 L 275 353 L 235 361 Z" class="flag f2"/>
+          <path d="M 710 358 L 750 366 L 710 374 Z" class="flag f3"/>
+        </g>
+        <ellipse cx="450" cy="470" rx="550" ry="70" fill="#031510" opacity=".8"/>
+      </svg>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="start-card">
+      <span class="hero-badge">دورة «صُحبة مع الرسول ﷺ»</span>
+      <h1>اختبار غزوة أُحُد</h1>
+      <p class="hero-sub">أعد مواقف المعركة، وتعلّم كيف تطبّق دروسها في حياتك اليومية.</p>
+
+      <div class="divider-el"><div class="ln"></div><div class="dm"></div><div class="ln"></div></div>
+
+      <div class="intro">
+        أهلاً بك يا بطل! 🌟<br>
+        هذه ليست أسئلة حفظ أسماء وتواريخ… بل رحلة تعيد فيها مواقف أُحُد،
+        وتتساءل: <strong>«ماذا لو كنت أنا هناك؟»</strong>
+        لتتعلم كيف تتحول الدروس إلى سلوك في مدرستك وبيتك ومع أصدقائك.
+      </div>
+
+      <ul class="facts">
+        <li class="fact"><span class="ico">📝</span><span>25 سؤالاً • 100 نقطة</span></li>
+        <li class="fact"><span class="ico">🎯</span><span>4 أنماط أسئلة متنوعة</span></li>
+        <li class="fact"><span class="ico">💡</span><span>شرح + تطبيق بعد كل سؤال</span></li>
+        <li class="fact"><span class="ico">🏅</span><span>وسام + شهادة قابلة للتحميل</span></li>
+      </ul>
+
+      <div class="name-field">
+        <label for="studentName">اكتب اسمك الثنائي أو الثلاثي</label>
+        <input id="studentName" type="text" placeholder="مثال: أحمد بن سالم" autocomplete="name">
+        <div class="error" id="nameError">⚠️ اكتب اسمك الثنائي على الأقل (كلمتان).</div>
+      </div>
+
+      <button id="startBtn" class="btn primary">ابدأ الاختبار 🚀</button>
+    </div>
+  </section>
+
+  <section id="quizScreen" class="screen">
+    <div class="quiz-header">
+      <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      <div class="progress-info">
+        <span>السؤال <span class="qn" id="qCurrent">1</span> من 25</span>
+        <span class="info-badges">
+          <span class="qs streak" id="qStreak" style="display:none">🔥</span>
+          <span class="qs" id="qScore">💎 النقاط: 0</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="badges">
+        <span class="badge" id="levelBadge">سهل</span>
+        <span class="badge type" id="typeBadge">اختيار من متعدد</span>
+      </div>
+      <div class="q-text" id="questionText"></div>
+      <div id="optionsContainer" class="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button id="checkBtn" class="btn primary" disabled>تحقق من الإجابة ✓</button>
+      <button id="nextBtn" class="btn primary hidden">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="result-card">
+      <div class="result-rays"></div>
+      <div class="medal-wrap">
+        <svg class="medal" viewBox="0 0 240 300" id="medalSvg">
+          <defs>
+            <linearGradient id="medalGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" id="mgL" stop-color="#f7d67a"/>
+              <stop offset="50%" id="mgM" stop-color="#d4af37"/>
+              <stop offset="100%" id="mgD" stop-color="#b8912a"/>
+            </linearGradient>
+            <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1a9d6e"/>
+              <stop offset="100%" stop-color="#0f5b45"/>
+            </linearGradient>
+          </defs>
+          <g class="medal-swing">
+            <path d="M 70 0 L 100 0 L 90 100 L 78 100 Z" fill="url(#ribbonGrad)"/>
+            <path d="M 170 0 L 140 0 L 150 100 L 162 100 Z" fill="url(#ribbonGrad)"/>
+            <path d="M 84 0 L 114 0 L 106 92 L 92 92 Z" fill="#12805f" opacity=".85"/>
+            <path d="M 156 0 L 126 0 L 134 92 L 148 92 Z" fill="#12805f" opacity=".85"/>
+            <circle cx="120" cy="180" r="80" fill="url(#medalGrad)"/>
+            <circle cx="120" cy="180" r="70" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2.5"/>
+            <circle cx="120" cy="180" r="58" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <path d="M 120 128 L 134 164 L 172 164 L 141 186 L 152 224 L 120 202 L 88 224 L 99 186 L 68 164 L 106 164 Z" fill="#fffdf7" stroke="rgba(0,0,0,.15)" stroke-width="1.5"/>
+            <text x="120" y="192" text-anchor="middle" font-size="34" font-weight="900" fill="#0f5b45" font-family="Tajawal,sans-serif" id="medalRank">1</text>
+          </g>
+        </svg>
+      </div>
+      <h1 class="result-title" id="resultTitle">أحسنت!</h1>
+      <p class="result-sub" id="resultSub"></p>
+      <div class="score-box">
+        <div class="score-block"><div class="v" id="scoreValue">0</div><div class="l">من 100</div></div>
+        <div class="score-sep"></div>
+        <div class="score-block"><div class="v" id="scorePct">0%</div><div class="l">النسبة</div></div>
+      </div>
+      <div class="badge-pill" id="badgeTitle">🏅</div>
+      <p class="badge-message" id="badgeMsg"></p>
+      <img id="certPreview" class="certificate-preview" alt="بطاقة النتيجة">
+      <button id="downloadBtn" class="btn gold">⬇️ تحميل بطاقة النتيجة (PNG)</button>
+      <button id="whatsappBtn" class="btn green">📲 مشاركة النتيجة عبر واتساب</button>
+      <button id="copyBtn" class="btn ghost">📋 نسخ نص النتيجة</button>
+      <button id="reviewBtn" class="btn ghost">📖 مراجعة إجاباتي والدروس المستفادة</button>
+      <button id="retryBtn" class="btn ghost">🔄 إعادة الاختبار</button>
+    </div>
+  </section>
+
+  <section id="reviewScreen" class="screen">
+    <div class="review-card">
+      <h2>📖 مراجعة إجاباتي</h2>
+      <p class="subtitle">راجع كل سؤال مع الشرح والدرس العملي.</p>
+      <div id="reviewList"></div>
+      <button id="backToResult" class="btn primary">← رجوع إلى النتيجة</button>
+    </div>
+  </section>
+
+</main>
+
+<canvas id="certCanvas" width="900" height="1150" style="display:none"></canvas>
+<div class="toast" id="toast">تم!</div>
+
+<script>
+/* =========================================================
+   بنك الأسئلة (25 سؤالاً)
+   ========================================================= */
+const questions = [
+  {type:'tf', level:'سهل',
+   text:'وضع النبي ﷺ على جبل الرماة خمسين رامياً بقيادة عبد الله بن جبير؛ لحماية ظهر جيش المسلمين.',
+   options:['صح','خطأ'], correct:0,
+   explanation:'نعم، اختار النبي ﷺ خمسين رامياً من خيرة الصحابة، وأمرهم بالثبات في أماكنهم مهما حدث؛ لأنهم خط الدفاع الأول عن ظهر الجيش.',
+   application:'عندما يعطيك المعلم أو المدرّب دوراً محدداً داخل فريقك، تذكّر أن نجاح الفريق كله يعتمد على إتقانك لدورك ولو كان صغيراً.'},
+  {type:'mcq', level:'سهل',
+   text:'من الذي قاد جيش المشركين في غزوة أُحُد؟',
+   options:['أبو سفيان بن حرب','خالد بن الوليد','عمرو بن العاص'], correct:0,
+   explanation:'قاد أبو سفيان بن حرب جيش قريش في أُحُد، وكان خالد بن الوليد قائداً لفرسان المشركين في تلك المعركة.',
+   application:'تعلّم أن تعرف من يقود الفريق وتسمع كلامه؛ فالتنظيم هو أول خطوات النجاح في أي مجموعة.'},
+  {type:'tf', level:'سهل',
+   text:'استشار النبي ﷺ أصحابه قبل الخروج لقتال المشركين في أُحُد.',
+   options:['صح','خطأ'], correct:0,
+   explanation:'نعم، جمع النبي ﷺ أصحابه وشاورهم في الأمر، فرأى الأغلبية الخروج لملاقاة العدو خارج المدينة، فوافق على رأيهم.',
+   application:'قبل أن تتخذ قراراً مهماً في حياتك (اختيار تخصص، أو خطة مشروع) استشر من تثق بعقله وتجربته.'},
+  {type:'mcq', level:'سهل',
+   text:'من كان قائد الرماة على جبل الرماة في غزوة أُحُد؟',
+   options:['عبد الله بن جبير','مصعب بن عمير','الزبير بن العوام'], correct:0,
+   explanation:'أمّر النبي ﷺ عبد الله بن جبير رضي الله عنه على الرماة الخمسين، وأوصاه ألا يبرح مكانه مهما حدث.',
+   application:'إذا كُلّفت بمسؤولية صغيرة في الصف أو النادي فاعلم أنها اختبار لأمانتك، وأدِّها على أكمل وجه.'},
+  {type:'tf', level:'سهل',
+   text:'انسحب عبد الله بن أُبيّ بن سلول بثلاثمائة مقاتل من جيش المسلمين قبل بدء المعركة.',
+   options:['صح','خطأ'], correct:0,
+   explanation:'نعم، انسحب عبد الله بن أُبيّ بثلاثمائة من أصحابه قبل القتال، فضعف صف المسلمين، وهذا من أسباب ما جرى في أُحُد.',
+   application:'احذر أن تكون سبباً في تفكيك فريقك أو إحباط زملائك؛ فالتخاذل في اللحظة الحرجة يهدم جهود الجميع.'},
+  {type:'mcq', level:'سهل',
+   text:'كم كان عدد شهداء المسلمين في غزوة أُحُد؟',
+   options:['سبعين صحابياً','عشرة صحابة','ثلاثمائة صحابي'], correct:0,
+   explanation:'استُشهد في أُحُد سبعون صحابياً من خيرة أصحاب النبي ﷺ، ومنهم حمزة بن عبد المطلب ومصعب بن عمير وأنس بن النضر رضي الله عنهم.',
+   application:'تعلّم أن التضحية من أجل الحق ليست سهلة، لكنها تصنع أمماً عظيمة؛ فكن مستعداً للتضحية بوقتك وراحتك من أجل الخير.'},
+  {type:'fill', level:'سهل',
+   text:'أكمل وصية النبي ﷺ للرماة: «احفظوا ..........؛ فإنّا لا نُؤتى من قبلكم».',
+   options:['مكانكم','غنائمكم','أسلحتكم'], correct:0,
+   explanation:'أوصاهم النبي ﷺ بحفظ مكانهم وعدم مغادرته، لأن العدو قد يأتي من جهتهم فينقلب النصر خسارة.',
+   application:'الالتزام بالتعليمات حرفياً — ولو بدت غير مهمة — هو الفرق بين النجاح والفشل في أي عمل جماعي.'},
+  {type:'tf', level:'سهل',
+   text:'استُشهد حمزة بن عبد المطلب عمّ النبي ﷺ في غزوة أُحُد.',
+   options:['صح','خطأ'], correct:0,
+   explanation:'نعم، استُشهد حمزة بن عبد المطلب «أسد الله» رضي الله عنه في أُحُد بعد أن أبلى بلاءً عظيماً.',
+   application:'الأنساب والمكانة لا تعطي أحداً استثناءً من التضحية؛ فالعظمة تُقاس بالعمل لا بالاسم.'},
+  {type:'mcq', level:'متوسط',
+   text:'لماذا أمر النبي ﷺ الرماة بعدم مغادرة أماكنهم مهما حدث؟',
+   options:['لأنهم يحمون ظهر الجيش من التفاف المشركين','لأنهم كانوا متعبين ولا يستطيعون القتال','لأنهم لم يكونوا بحاجة للمشاركة في المعركة'], correct:0,
+   explanation:'خطة النبي ﷺ كانت تعتمد على أن الرماة يحمون ظهر الجيش؛ فلو نزلوا لأصبح المسلمون مكشوفين من الخلف، وهذا ما حدث فعلاً.',
+   application:'في أي خطة عمل، لكل فرد دور؛ فإذا ترك أحدهم مكانه ظناً أن دوره غير مهم، انهارت الخطة كلها.'},
+  {type:'tf', level:'متوسط',
+   text:'نزل الرماة من الجبل لجمع الغنائم بعد أن رأوا المسلمين ينتصرون في بداية المعركة.',
+   options:['صح','خطأ'], correct:0,
+   explanation:'نعم، لما رأى بعض الرماة انكسار المشركين ظنّوا أن المعركة انتهت، فنزلوا لجمع الغنائم وتركوا مواقعهم، فكان ذلك سبب انقلاب النصر.',
+   application:'لا تترك مهمتك من أجل مكسب سريع؛ فكم من نجاح قريب خسره الإنسان لأنه استعجل المكافأة.'},
+  {type:'mcq', level:'متوسط',
+   text:'من الذي استغل نزول الرماة من الجبل والتفّ بفرسانه حوله؟',
+   options:['خالد بن الوليد','أبو سفيان بن حرب','عمرو بن العاص'], correct:0,
+   explanation:'خالد بن الوليد — وكان يومئذ على الشرك — استغل الفرصة فالتفّ بفرسانه حول جبل الرماة وهاجم المسلمين من الخلف.',
+   application:'راقب دائماً نقاط الضعف في خطتك قبل أن يراها غيرك؛ فالحذر واجب في كل شيء.'},
+  {type:'tf', level:'متوسط',
+   text:'انتصر المسلمون في غزوة أُحُد انتصاراً كاملاً كغزوة بدر.',
+   options:['صح','خطأ'], correct:1,
+   explanation:'خطأ؛ فقد بدأت المعركة بانتصار المسلمين، ثم انقلبت بعد نزول الرماة، فاستُشهد سبعون صحابياً وجُرح النبي ﷺ.',
+   application:'لا تفرح بالنجاح المبكر وتظن أنك وصلت؛ استمر في المجهود حتى النهاية.'},
+  {type:'mcq', level:'متوسط',
+   text:'من الذي حمل راية المسلمين في غزوة أُحُد واستُشهد فيها؟',
+   options:['مصعب بن عمير','علي بن أبي طالب','الزبير بن العوام'], correct:0,
+   explanation:'حمل مصعب بن عمير رضي الله عنه الراية حتى قُطعت يداه، ثم استُشهد وهو يمسكها، فثبت بها.',
+   application:'الثبات على المبدأ عند الشدائد هو علامة الشخص القوي؛ لا تتنازل عن قيمك حين يصعب الأمر.'},
+  {type:'tf', level:'متوسط',
+   text:'انتشرت في المعركة إشاعة بأن النبي ﷺ قد قُتل.',
+   options:['صح','خطأ'], correct:0,
+   explanation:'نعم، أطلقها أحد المشركين فضعف بعض المسلمين وفرّوا، بينما ثبت آخرون وقالوا: «إن كان محمد قد قُتل فقد قُتل قبله رسل».',
+   application:'لا تصدّق كل ما تسمعه، خاصة في الأوقات الحرجة؛ تحقّق أولاً ثم تصرّف.'},
+  {type:'mcq', level:'متوسط',
+   text:'ماذا فعل أنس بن النضر رضي الله عنه عندما سمع إشاعة مقتل النبي ﷺ؟',
+   options:['ثبت وقاتل حتى استُشهد','فرّ من المعركة مع الفارّين','جلس يبكي ولم يشارك'], correct:0,
+   explanation:'ثبت أنس بن النضر وقال: «اللهم إني أعتذر إليك مما صنع هؤلاء»، ثم قاتل حتى استُشهد، وقد وُجد في جسده أكثر من ثمانين جرحاً.',
+   application:'الموقف الصحيح في الأزمات هو الثبات لا الهروب؛ وهذا ما يميّز القائد الحقيقي عن غيره.'},
+  {type:'mcq', level:'سهل',
+   text:'كم عدد الرماة الذين وضعهم النبي ﷺ على جبل الرماة؟',
+   options:['خمسون رامياً','مائة رامٍ','عشرون رامياً'], correct:0,
+   explanation:'وضع النبي ﷺ خمسين رامياً بقيادة عبد الله بن جبير على جبل الرماة؛ لحماية ظهر الجيش.',
+   application:'الأعداد الصغيرة قد يكون لها أثر كبير؛ فخمسون رامياً حمَوا جيشاً كاملاً. أنت أيضاً قد يكون لديك دور صغير لكنه مؤثر جداً.'},
+  {type:'mcq', level:'متوسط',
+   text:'ما الذي أصاب النبي ﷺ من أذى في غزوة أُحُد؟',
+   options:['شُجّ وجهه الشريف وكُسرت رباعيته','لم يُصب بأي أذى','أُصيب في قدمه فقط'], correct:0,
+   explanation:'أُصيب النبي ﷺ في أُحُد؛ فشُجّ وجهه وكُسرت رباعيته ودخلت حلقتان من المغفر في وجنته، ومع ذلك لم يتوقف عن الدعاء والقيادة.',
+   application:'قد تُخطئ وتُجرح نفسك، لكن القائد الحقيقي لا يتوقف عن المهمة بسبب الألم؛ أكمل طريقك.'},
+  {type:'mcq', level:'صعب',
+   text:'ما الدرس الأعظم الذي نتعلمه من مخالفة الرماة لأمر النبي ﷺ؟',
+   options:['طاعة القائد والالتزام بالخطة سبب أساسي للنجاح','جمع الغنائم أهم من القتال','الحرب خدعة دائماً'], correct:0,
+   explanation:'عندما نزل الرماة خالفوا أمر النبي ﷺ، فانقلبت النتيجة؛ فالدرس الأهم هو أن الطاعة والانضباط للخطة هما سرّ النصر.',
+   application:'في المدرسة أو الفريق: إذا حدد المعلم أو المدرب الخطة فلا تجتهد بذاتك؛ التزم ثم اقترح تحسيناتك في الوقت المناسب.'},
+  {type:'tf', level:'صعب',
+   text:'من دروس غزوة أُحُد: أن الانشغال بالدنيا والغنائم قد يُضيّع النصر الذي تحقق.',
+   options:['صح','خطأ'], correct:0,
+   explanation:'نعم؛ فحب الغنائم والعجلة في جمعها كانا سبباً في ترك الموقع، وهذا يعلّمنا أن الدنيا قد تُفسد أعظم الانتصارات.',
+   application:'لا تجعل المكافأة أو الدرجة أو الشهرة هدفاً وحيداً؛ ركّز على أداء العمل الصحيح وسيأتي الجزاء تلقائياً.'},
+  {type:'mcq', level:'صعب',
+   text:'ما الحكمة من استشارة النبي ﷺ لأصحابه قبل الخروج إلى أُحُد؟',
+   options:['تعليم المسلمين مبدأ الشورى واحترام رأي الآخرين','لأنه كان خائفاً من المعركة','لأنه لم يكن يعرف ماذا يفعل'], correct:0,
+   explanation:'النبي ﷺ كان قادراً على اتخاذ القرار وحده، لكنه شاور أصحابه ليعلمهم أن الشورى منهج حياة، وليرفع من شأنهم.',
+   application:'في بيتك ومجموعة أصدقائك: اسأل رأيهم في القرارات المشتركة، فالاستماع للآخرين يُنمّي الاحترام والمودة.'},
+  {type:'mcq', level:'صعب',
+   text:'ماذا نتعلم من ثبات الصحابة رضي الله عنهم بعد انتشار إشاعة مقتل النبي ﷺ؟',
+   options:['الثبات على المبدأ وعدم الانهيار عند الشائعات','الهروب عند الشدائد','تصديق كل ما نسمعه دون تحقق'], correct:0,
+   explanation:'بعض الصحابة قالوا: «إن كان محمد قد قُتل فقد قُتل قبله رسل»، فثبتوا واستمروا؛ وهذا يعلمنا أن الشائعات لا تكسر أصحاب القيم.',
+   application:'عندما تنتشر شائعة في مجموعتك أو مدرستك، لا تنشرها؛ تحقّق واسأل أهل العلم، فالتثبّت من صفات العقلاء.'},
+  {type:'scenario', level:'متوسط',
+   text:'في مباراة كرة قدم، حدد لك المدرب مكاناً معيناً في الملعب وطلب منك ألا تتركه مهما حدث. في منتصف المباراة رأيت الكرة بعيدة عنك وزميلك يحتاج مساعدة، فماذا تفعل؟',
+   options:['أبقى في مكاني وأرشد زميلي بصوتي','أترك مكاني وأركض لمساعدته','أترك الملعب لأنني لا فائدة لي'], correct:0,
+   explanation:'هذا الموقف يشبه تماماً موقف الرماة في أُحُد؛ فقد كان ثباتهم هو حماية الفريق، وتركهم أماكنهم كان سبب الخسارة.',
+   application:'التزم بالمكان الذي كُلّفت به في أي عمل جماعي، وساعد بأسلوبك دون أن تُخِلّ بخطة الفريق؛ فالانضباط عبادة ومسؤولية.'},
+  {type:'scenario', level:'متوسط',
+   text:'وصلتك رسالة في مجموعة الصف تقول إن المعلم سيُلغي الاختبار غداً، ولم يتأكد أحد من الخبر. ماذا تفعل؟',
+   options:['أتحقق من المعلم أو الإدارة قبل أن أفرح أو أنشر الخبر','أنشره فوراً في كل المجموعات','أصدقه وأتوقف عن المذاكرة'], correct:0,
+   explanation:'هذا يشبه إشاعة مقتل النبي ﷺ في أُحُد التي أثّرت على بعض المسلمين؛ والصحابة الثابتون لم يصدقوا دون تحقق.',
+   application:'قبل أن تنشر أي خبر أو صوت أو صورة، اسأل نفسك: «هل تأكدت منه؟» التثبّت يحميك من نشر الكذب ويحفظ سمعتك.'},
+  {type:'scenario', level:'صعب',
+   text:'خسر فريقك مباراة مهمة لأن أحد زملائكم لم يلتزم بالخطة. ماذا تفعل؟',
+   options:['أهدّئه وأذكّره بأهمية الخطة ونبدأ من جديد','ألومه أمام الجميع وأخاصمه','أترك الفريق وأبحث عن فريق آخر'], correct:0,
+   explanation:'بعد أُحُد لم يهجر النبي ﷺ أصحابه ولم يلُمهم، بل ثبّتهم وعلمهم وواصل المسيرة؛ فالقيادة الصحيحة تُصلح ولا تُحطّم.',
+   application:'عندما يخطئ صديقك أو زميلك، اختر الكلمة الطيبة بدل اللوم العلني؛ فالناس تُبنى بالتشجيع لا بالتجريح.'},
+  {type:'scenario', level:'صعب',
+   text:'كنت تلعب لعبة جماعية، ونجحت في تسجيل هدفين سريعاً فشعرت أن الفوز مضمون فتراخت وتوقفت عن الجري. ما الدرس الذي تعلمته من أُحُد؟',
+   options:['لا أتراخى ولا أفرح قبل نهاية المباراة، وأكمل بنفس الجدية','التراخي طبيعي بعد النجاح','النجاح المبكر يعني أنني لا أحتاج للمجهود'], correct:0,
+   explanation:'المسلمون انتصروا في بداية أُحُد ثم تراخى بعضهم لجمع الغنائم فانقلبت النتيجة؛ فالتراخي بعد النجاح خطر كبير.',
+   application:'استمر في المذاكرة بعد الدرجة العالية، وفي التمرين بعد الفوز؛ النجاح الحقيقي هو أن تحافظ على مستواك حتى النهاية.'}
+];
+
+function shuffleQuestion(q){
+  if(q.type === 'tf') return;
+  const correctVal = q.options[q.correct];
+  for(let i = q.options.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+  }
+  q.correct = q.options.indexOf(correctVal);
+}
+questions.forEach(shuffleQuestion);
+
+/* =========================================================
+   الحالة
+   ========================================================= */
+const TOTAL = questions.length;
+const POINTS_PER_Q = 100 / TOTAL;
+
+let currentIndex = 0;
+let selectedOption = null;
+let locked = false;
+let userAnswers = new Array(TOTAL).fill(null);
+let studentName = '';
+let correctCount = 0;
+let currentStreak = 0;
+let finalScore = 0;
+let finalPct = 0;
+let finalBadge = null;
+
+const $ = id => document.getElementById(id);
+
+const startBtn    = $('startBtn');
+const nameInput   = $('studentName');
+const nameError   = $('nameError');
+const progressBar = $('progressBar');
+const qCurrentEl  = $('qCurrent');
+const qScoreEl    = $('qScore');
+const qStreakEl   = $('qStreak');
+const levelBadge  = $('levelBadge');
+const typeBadge   = $('typeBadge');
+const questionText = $('questionText');
+const optionsContainer = $('optionsContainer');
+const feedback    = $('feedback');
+const checkBtn    = $('checkBtn');
+const nextBtn     = $('nextBtn');
+const toast       = $('toast');
+
+const typeLabels = {mcq:'اختيار من متعدد', tf:'صح أم خطأ', fill:'أكمل الفراغ', scenario:'🌟 سيناريو عملي'};
+const levelLabels = {'سهل':'easy','متوسط':'medium','صعب':'hard'};
+const levelIcons  = {'سهل':'🌱','متوسط':'⚡','صعب':'🔥'};
+const typeIcons   = {mcq:'🎯', tf:'✅', fill:'✏️', scenario:'🌟'};
+
+const praiseMessages = ['أحسنت! 👏','رائع! 🌟','بطل! 💪','عبقري! 🧠','ممتاز! ✨','مذهل! 🎉','مبدع! 🌈','عمل رائع! 🏆'];
+const wrongMessages  = ['لا بأس، نتعلم 💪','قريب! ستنجح 🌟','المحاولة تصنع البطل 💎','استمر، أنت تتعلم 📚'];
+
+/* =========================================================
+   أدوات
+   ========================================================= */
+function showScreen(el){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showToast(msg, isMilestone){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  if(isMilestone) toast.classList.add('milestone');
+  else toast.classList.remove('milestone');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.classList.remove('milestone'), 400);
+  }, 2500);
+}
+
+function escapeHtml(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* =========================================================
+   جسيمات خلفية
+   ========================================================= */
+const ambientCanvas = $('ambientCanvas');
+const actx = ambientCanvas.getContext('2d');
+let ambientParticles = [];
+
+function resizeAmbient(){
+  ambientCanvas.width = window.innerWidth;
+  ambientCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeAmbient);
+resizeAmbient();
+
+function initAmbient(){
+  ambientParticles = [];
+  const count = Math.min(35, Math.floor(window.innerWidth / 30));
+  for(let i = 0; i < count; i++){
+    ambientParticles.push({
+      x: Math.random() * ambientCanvas.width,
+      y: Math.random() * ambientCanvas.height,
+      r: Math.random() * 1.8 + 0.4,
+      vx: (Math.random() - 0.5) * 0.2,
+      vy: (Math.random() - 0.5) * 0.2,
+      alpha: Math.random() * 0.5 + 0.1,
+      pulse: Math.random() * Math.PI * 2
+    });
+  }
+}
+initAmbient();
+
+function animateAmbient(){
+  actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+  ambientParticles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.pulse += 0.02;
+    if(p.x < 0) p.x = ambientCanvas.width;
+    if(p.x > ambientCanvas.width) p.x = 0;
+    if(p.y < 0) p.y = ambientCanvas.height;
+    if(p.y > ambientCanvas.height) p.y = 0;
+    const a = p.alpha * (0.6 + 0.4 * Math.sin(p.pulse));
+    actx.beginPath();
+    actx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    actx.fillStyle = 'rgba(240, 214, 138,' + a + ')';
+    actx.fill();
+  });
+  requestAnimationFrame(animateAmbient);
+}
+animateAmbient();
+
+/* =========================================================
+   كونفيتي
+   ========================================================= */
+const confettiCanvas = $('confettiCanvas');
+const cctx = confettiCanvas.getContext('2d');
+let confettiParticles = [];
+let confettiAnimId = null;
+
+function resizeConfetti(){
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeConfetti);
+resizeConfetti();
+
+function spawnConfetti(count){
+  count = count || 60;
+  const colors = ['#d4af37','#f0c24b','#10b981','#34d399','#fdf8ec','#b8912a','#fbe9b0'];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  for(let i = 0; i < count; i++){
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 12 + 4;
+    confettiParticles.push({
+      x: cx, y: cy,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 4,
+      gravity: 0.35,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.35,
+      life: 1,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle'
+    });
+  }
+  if(!confettiAnimId) animateConfetti();
+}
+
+function animateConfetti(){
+  cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < window.innerHeight + 60);
+  confettiParticles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.vy += p.gravity; p.vx *= 0.99;
+    p.rotation += p.rotSpeed; p.life -= 0.006;
+    cctx.save();
+    cctx.translate(p.x, p.y);
+    cctx.rotate(p.rotation);
+    cctx.globalAlpha = Math.max(0, p.life);
+    cctx.fillStyle = p.color;
+    if(p.shape === 'rect'){
+      cctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+    } else {
+      cctx.beginPath();
+      cctx.arc(0, 0, p.size/2, 0, Math.PI * 2);
+      cctx.fill();
+    }
+    cctx.restore();
+  });
+  if(confettiParticles.length > 0){
+    confettiAnimId = requestAnimationFrame(animateConfetti);
+  } else {
+    confettiAnimId = null;
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  }
+}
+
+/* =========================================================
+   شاشة البداية
+   ========================================================= */
+startBtn.addEventListener('click', () => {
+  const val = nameInput.value.trim().replace(/\s+/g,' ');
+  const parts = val.split(' ').filter(Boolean);
+  if(parts.length < 2 || val.length < 4){
+    nameError.classList.add('show');
+    nameInput.focus();
+    return;
+  }
+  nameError.classList.remove('show');
+  studentName = val;
+  currentIndex = 0;
+  correctCount = 0;
+  currentStreak = 0;
+  userAnswers = new Array(TOTAL).fill(null);
+  qStreakEl.style.display = 'none';
+  showScreen($('quizScreen'));
+  renderQuestion();
+});
+
+nameInput.addEventListener('keydown', e => {
+  if(e.key === 'Enter') startBtn.click();
+});
+
+/* =========================================================
+   عرض السؤال
+   ========================================================= */
+function renderQuestion(){
+  const q = questions[currentIndex];
+  locked = false;
+  selectedOption = null;
+
+  qCurrentEl.textContent = currentIndex + 1;
+  progressBar.style.width = (currentIndex / TOTAL * 100) + '%';
+  qScoreEl.textContent = '💎 النقاط: ' + Math.round(correctCount * POINTS_PER_Q);
+
+  levelBadge.className = 'badge ' + levelLabels[q.level];
+  levelBadge.innerHTML = '<span class="ico">' + levelIcons[q.level] + '</span>' + q.level;
+
+  typeBadge.className = 'badge type' + (q.type === 'scenario' ? ' scenario' : '');
+  typeBadge.innerHTML = '<span class="ico">' + typeIcons[q.type] + '</span>' + typeLabels[q.type];
+
+  if(q.type === 'scenario'){
+    questionText.innerHTML = '<div class="scenario-text">' + escapeHtml(q.text) + '</div>';
+  } else {
+    questionText.textContent = q.text;
+  }
+
+  optionsContainer.innerHTML = '';
+  optionsContainer.className = 'options' + (q.type === 'tf' ? ' tf' : q.type === 'fill' ? ' fill' : '');
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.type = 'button';
+    btn.innerHTML = '<span class="num">' + (i+1) + '</span><span class="label">' + escapeHtml(opt) + '</span>';
+    btn.addEventListener('click', () => selectOption(i, btn));
+    optionsContainer.appendChild(btn);
+  });
+
+  feedback.className = 'feedback';
+  feedback.innerHTML = '';
+
+  checkBtn.classList.remove('hidden');
+  checkBtn.disabled = true;
+  nextBtn.classList.add('hidden');
+  nextBtn.textContent = (currentIndex === TOTAL - 1) ? 'عرض النتيجة 🎉' : 'السؤال التالي ←';
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function selectOption(i, btn){
+  if(locked) return;
+  selectedOption = i;
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+  checkBtn.disabled = false;
+}
+
+/* =========================================================
+   التحقق من الإجابة
+   ========================================================= */
+checkBtn.addEventListener('click', () => {
+  if(locked || selectedOption === null) return;
+  const q = questions[currentIndex];
+  const isCorrect = selectedOption === q.correct;
+
+  locked = true;
+  userAnswers[currentIndex] = selectedOption;
+  if(isCorrect) correctCount++;
+
+  const opts = document.querySelectorAll('.option');
+  opts.forEach((o, i) => {
+    o.classList.add('locked');
+    o.classList.remove('selected');
+    if(i === q.correct) o.classList.add('correct');
+    if(i === selectedOption && !isCorrect) o.classList.add('wrong');
+  });
+
+  // تحديث السلسلة
+  if(isCorrect){
+    currentStreak++;
+    if(currentStreak >= 2){
+      qStreakEl.style.display = 'inline-flex';
+      qStreakEl.textContent = '🔥 ' + currentStreak;
+      qStreakEl.classList.remove('streak');
+      void qStreakEl.offsetWidth;
+      qStreakEl.classList.add('streak');
+    }
+  } else {
+    currentStreak = 0;
+    qStreakEl.style.display = 'none';
+  }
+
+  // رسالة مدح عشوائية
+  const praise = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+  const wrongMsg = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+
+  feedback.innerHTML =
+    '<div class="fb-head ' + (isCorrect ? 'ok' : 'no') + '">' +
+      '<span class="ico">' + (isCorrect ? '✅' : '❌') + '</span>' +
+      '<span>' + (isCorrect ? 'إجابة صحيحة! ' + praise : wrongMsg) + '</span>' +
+    '</div>' +
+    '<div class="fb-explain">' + escapeHtml(q.explanation) + '</div>' +
+    '<div class="fb-apply"><strong>التطبيق العملي:</strong> ' + escapeHtml(q.application) + '</div>';
+  feedback.classList.add('show');
+
+  checkBtn.classList.add('hidden');
+  nextBtn.classList.remove('hidden');
+  qScoreEl.textContent = '💎 النقاط: ' + Math.round(correctCount * POINTS_PER_Q);
+
+  if(isCorrect){
+    spawnConfetti(45);
+    checkMilestone(correctCount);
+  }
+});
+
+function checkMilestone(correct){
+  const milestones = {
+    5:  '🎉 خمس إجابات صحيحة! أنت رائع!',
+    10: '🌟 عشر إجابات! نصف الطريق!',
+    15: '🔥 خمس عشرة إجابة! أداء مذهل!',
+    20: '👑 عشرون إجابة! أنت بطل!',
+    25: '🏆 خمس وعشرون إجابة! أكملت الاختبار!'
+  };
+  if(milestones[correct]){
+    setTimeout(() => {
+      showToast(milestones[correct], true);
+      spawnConfetti(60);
+    }, 700);
+  }
+}
+
+/* =========================================================
+   التالي
+   ========================================================= */
+nextBtn.addEventListener('click', () => {
+  if(currentIndex < TOTAL - 1){
+    currentIndex++;
+    renderQuestion();
+  } else {
+    progressBar.style.width = '100%';
+    finishQuiz();
+  }
+});
+
+/* =========================================================
+   إنهاء الاختبار
+   ========================================================= */
+function finishQuiz(){
+  finalScore = Math.round(correctCount * POINTS_PER_Q);
+  finalPct = Math.round((correctCount / TOTAL) * 100);
+  finalBadge = getBadge(finalPct);
+
+  $('resultTitle').textContent = finalPct >= 80 ? 'ما شاء الله! 🎉' : (finalPct >= 50 ? 'أحسنت المحاولة! 👏' : 'لا تستسلم! 💪');
+  $('resultSub').textContent = studentName + ' — نتيجة اختبار غزوة أُحُد';
+
+  $('scoreValue').textContent = '0';
+  $('scorePct').textContent = '0%';
+
+  const colors = getMedalColors(finalPct);
+  $('mgL').setAttribute('stop-color', colors.light);
+  $('mgM').setAttribute('stop-color', colors.mid);
+  $('mgD').setAttribute('stop-color', colors.dark);
+  $('medalRank').textContent = finalBadge.rankText;
+
+  $('badgeTitle').textContent = finalBadge.icon + '  ' + finalBadge.title;
+  $('badgeMsg').textContent = finalBadge.msg;
+
+  showScreen($('resultScreen'));
+
+  setTimeout(() => {
+    animateNumber($('scoreValue'), 0, finalScore, 1300, '');
+    animateNumber($('scorePct'), 0, finalPct, 1300, '%');
+  }, 300);
+
+  buildCertificate().then(() => {
+    const canvas = $('certCanvas');
+    $('certPreview').src = canvas.toDataURL('image/png');
+  }).catch(err => console.error('cert error:', err));
+
+  if(finalPct >= 70){
+    setTimeout(() => spawnConfetti(130), 700);
+    setTimeout(() => spawnConfetti(90), 1400);
+  }
+}
+
+function animateNumber(el, from, to, duration, suffix){
+  const start = performance.now();
+  function tick(now){
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(from + (to - from) * eased) + suffix;
+    if(t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function getBadge(pct){
+  if(pct >= 90) return {icon:'🥇', title:'وسام فرسان أُحُد', rankText:'1', msg:'ما شاء الله! فهمت الموقف والحكمة وأتقنت التطبيق. أنت قدوة لغيرك 🌟'};
+  if(pct >= 80) return {icon:'🥈', title:'وسام الثابتين', rankText:'2', msg:'أداء ممتاز! أنت قريب جداً من القمة، راجع سؤالاً أو سؤالين وستصل 💎'};
+  if(pct >= 70) return {icon:'🥉', title:'وسام المجتهدين', rankText:'3', msg:'جيد جداً! الدروس وصلت، وراجع الشرح مرة أخرى لتتقن أكثر 📚'};
+  if(pct >= 50) return {icon:'🌟', title:'وسام الساعين', rankText:'★', msg:'خطوة طيبة! أعد الاختبار بعد المراجعة وستلاحظ الفرق بإذن الله 🚀'};
+  return {icon:'🌱', title:'وسام البداية', rankText:'↑', msg:'لا تستسلم! العظماء بدأوا من هنا. راجع الدرس وأعد المحاولة 💪'};
+}
+
+function getMedalColors(pct){
+  if(pct >= 90) return {light:'#f7d67a', mid:'#d4af37', dark:'#b8912a'};
+  if(pct >= 80) return {light:'#e8e8e8', mid:'#c0c0c0', dark:'#8a8a8a'};
+  if(pct >= 70) return {light:'#e0a875', mid:'#cd7f32', dark:'#8b5a2b'};
+  if(pct >= 50) return {light:'#a8d8c0', mid:'#12805f', dark:'#0f5b45'};
+  return {light:'#d8e8d8', mid:'#a8c0a8', dark:'#7a9a7a'};
+}
+
+/* =========================================================
+   رسم الشهادة
+   ========================================================= */
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y,     x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x,     y + h, r);
+  ctx.arcTo(x,     y + h, x,     y,     r);
+  ctx.arcTo(x,     y,     x + w, y,     r);
+  ctx.closePath();
+}
+
+function drawCornerFlourish(ctx, x, y, sx, sy, size){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sx, sy);
+  ctx.strokeStyle = '#d4af37';
+  ctx.fillStyle = '#d4af37';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+
+  ctx.beginPath();
+  ctx.moveTo(0, size * 0.9);
+  ctx.quadraticCurveTo(0, 0, size * 0.9, 0);
+  ctx.stroke();
+
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(size * 0.15, size * 0.7);
+  ctx.quadraticCurveTo(size * 0.15, size * 0.15, size * 0.7, size * 0.15);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(size * 0.28, size * 0.28, size * 0.08, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(size * 0.5, size * 0.5, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(size * 0.72, size * 0.18, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(size * 0.18, size * 0.72, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+async function buildCertificate(){
+  if(document.fonts && document.fonts.ready){
+    try{ await document.fonts.ready; }catch(e){}
+  }
+
+  const canvas = $('certCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0,   '#031510');
+  bg.addColorStop(0.5, '#0a2a1e');
+  bg.addColorStop(1,   '#0f4533');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.globalAlpha = 0.05;
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 1;
+  for(let i = 0; i < 12; i++){
+    for(let j = 0; j < 15; j++){
+      const cx = i * 90 + 45;
+      const cy = j * 90 + 45;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 30);
+      ctx.lineTo(cx + 30, cy);
+      ctx.lineTo(cx, cy + 30);
+      ctx.lineTo(cx - 30, cy);
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  roundRect(ctx, 36, 36, W - 72, H - 72, 36);
+  ctx.fillStyle = '#fdf8ec';
+  ctx.fill();
+
+  roundRect(ctx, 36, 36, W - 72, H - 72, 36);
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  roundRect(ctx, 60, 60, W - 120, H - 120, 26);
+  ctx.strokeStyle = 'rgba(212,175,55,0.45)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  const cs = 70;
+  drawCornerFlourish(ctx, 90,      90,      1,  1, cs);
+  drawCornerFlourish(ctx, W - 90,  90,     -1,  1, cs);
+  drawCornerFlourish(ctx, 90,      H - 90,  1, -1, cs);
+  drawCornerFlourish(ctx, W - 90,  H - 90, -1, -1, cs);
+
+  const ctext = (text, y, size, color, weight, family) => {
+    ctx.font = (weight || '700') + ' ' + size + 'px ' + (family || 'Tajawal') + ', sans-serif';
+    ctx.fillStyle = color;
+    ctx.fillText(text, W/2, y);
+  };
+
+  ctx.font = '400 100px sans-serif';
+  ctx.fillStyle = '#0f766e';
+  ctx.fillText('🕌', W/2, 145);
+
+  ctext('دورة «صُحبة مع الرسول ﷺ»', 232, 30, '#0f5b45', '700', 'Reem Kufi');
+
+  const drawDivider = (y, halfW) => {
+    ctx.strokeStyle = '#d4af37';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W/2 - halfW, y);
+    ctx.lineTo(W/2 - 14, y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(W/2 + 14, y);
+    ctx.lineTo(W/2 + halfW, y);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(W/2, y);
+    ctx.rotate(Math.PI/4);
+    ctx.fillStyle = '#d4af37';
+    ctx.fillRect(-5, -5, 10, 10);
+    ctx.restore();
+  };
+
+  drawDivider(272, 180);
+  ctext('شهادة تقدير', 340, 72, '#0b3d2e', '700', 'Reem Kufi');
+  ctext('اختبار: غزوة أُحُد', 412, 34, '#b8912a', '800');
+  drawDivider(452, 130);
+  ctext('تُمنح هذه الشهادة إلى', 495, 25, '#5c7a70', '600');
+
+  let nameSize = 62;
+  ctx.font = '900 ' + nameSize + 'px Tajawal, sans-serif';
+  while(ctx.measureText(studentName).width > W - 240 && nameSize > 28){
+    nameSize -= 2;
+    ctx.font = '900 ' + nameSize + 'px Tajawal, sans-serif';
+  }
+  ctx.fillStyle = '#0f766e';
+  ctx.shadowColor = 'rgba(15,118,110,.25)';
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetY = 3;
+  ctx.fillText(studentName, W/2, 578);
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+
+  const nameW = Math.min(ctx.measureText(studentName).width + 100, W - 180);
+  ctx.beginPath();
+  ctx.moveTo(W/2 - nameW/2, 622);
+  ctx.lineTo(W/2 + nameW/2, 622);
+  ctx.strokeStyle = 'rgba(15,118,110,.35)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctext('لتحقيقه درجة', 682, 25, '#5c7a70', '600');
+
+  ctx.font = '900 78px Reem Kufi, sans-serif';
+  const scoreText = finalScore + ' / 100';
+  const scoreGrad = ctx.createLinearGradient(W/2 - 150, 0, W/2 + 150, 0);
+  scoreGrad.addColorStop(0, '#b8912a');
+  scoreGrad.addColorStop(0.5, '#f0c24b');
+  scoreGrad.addColorStop(1, '#b8912a');
+  ctx.fillStyle = scoreGrad;
+  ctx.fillText(scoreText, W/2, 756);
+
+  ctext('النسبة المئوية: ' + finalPct + '%', 822, 28, '#0f5b45', '700');
+
+  const badgeText = finalBadge.icon + '  ' + finalBadge.title;
+  ctx.font = '800 32px Reem Kufi, sans-serif';
+  const tw = ctx.measureText(badgeText).width;
+  const pw = Math.min(tw + 100, W - 180);
+  const ph = 82;
+  const px = W/2 - pw/2;
+  const py = 858;
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(212,175,55,.5)';
+  ctx.shadowBlur = 22;
+  ctx.shadowOffsetY = 8;
+  const g = ctx.createLinearGradient(px, py, px + pw, py + ph);
+  g.addColorStop(0, '#b8912a');
+  g.addColorStop(0.5, '#f0c24b');
+  g.addColorStop(1, '#d4af37');
+  roundRect(ctx, px, py, pw, ph, ph/2);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.restore();
+
+  roundRect(ctx, px + 4, py + 4, pw - 8, ph - 8, (ph - 8)/2);
+  ctx.strokeStyle = 'rgba(61,47,0,.25)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#3d2f00';
+  ctx.font = '800 32px Reem Kufi, sans-serif';
+  ctx.fillText(badgeText, W/2, py + ph/2 + 2);
+
+  let dateStr = '';
+  try{
+    dateStr = new Date().toLocaleDateString('ar-EG', {year:'numeric', month:'long', day:'numeric'});
+  }catch(e){ dateStr = new Date().toLocaleDateString(); }
+
+  ctx.font = '700 26px Tajawal, sans-serif';
+  const dateTxt = '📅  ' + dateStr;
+  const dtW = ctx.measureText(dateTxt).width + 60;
+  const dtX = W/2 - dtW/2;
+  const dtY = 978;
+  roundRect(ctx, dtX, dtY, dtW, 54, 27);
+  ctx.fillStyle = 'rgba(15,118,110,.08)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(15,118,110,.25)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = '#0f5b45';
+  ctx.fillText(dateTxt, W/2, dtY + 28);
+
+  ctext('مع تمنياتنا لك بالتوفيق والنجاح 🌿', 1074, 28, '#0f5b45', '700');
+
+  const sealX = W/2, sealY = H - 62;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(sealX, sealY, 22, 0, Math.PI * 2);
+  const sg = ctx.createRadialGradient(sealX - 6, sealY - 6, 2, sealX, sealY, 22);
+  sg.addColorStop(0, '#f0c24b');
+  sg.addColorStop(1, '#b8912a');
+  ctx.fillStyle = sg;
+  ctx.fill();
+  ctx.strokeStyle = '#3d2f00';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = '#3d2f00';
+  ctx.font = '900 18px Tajawal, sans-serif';
+  ctx.fillText('★', sealX, sealY + 2);
+  ctx.restore();
+}
+
+/* =========================================================
+   تحميل الصورة
+   ========================================================= */
+$('downloadBtn').addEventListener('click', () => {
+  const canvas = $('certCanvas');
+  const link = document.createElement('a');
+  const safeName = studentName.replace(/\s+/g,'_');
+  link.download = 'نتيجة_' + safeName + '_غزوة_أحد.png';
+  link.href = canvas.toDataURL('image/png');
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('✅ تم تحميل بطاقة النتيجة');
+});
+
+/* =========================================================
+   مشاركة واتساب
+   ========================================================= */
+function resultText(){
+  return '🏆 نتيجة اختبار: غزوة أُحُد\n' +
+         'دورة «صُحبة مع الرسول ﷺ»\n\n' +
+         '👤 الطالب: ' + studentName + '\n' +
+         '📊 الدرجة: ' + finalScore + ' / 100\n' +
+         '📈 النسبة: ' + finalPct + '%\n' +
+         '🎖️ ' + finalBadge.icon + ' ' + finalBadge.title + '\n\n' +
+         (finalPct >= 80 ? '🌟 ما شاء الله، أداء ممتاز!' : '💪 بالتوفيق، وواصل المراجعة!');
+}
+
+$('whatsappBtn').addEventListener('click', () => {
+  const msg = encodeURIComponent(resultText());
+  window.open('https://wa.me/?text=' + msg, '_blank');
+});
+
+/* =========================================================
+   نسخ النص
+   ========================================================= */
+$('copyBtn').addEventListener('click', async () => {
+  const txt = resultText();
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(txt);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast('📋 تم نسخ نص النتيجة');
+  }catch(e){
+    showToast('⚠️ تعذّر النسخ، حاول مرة أخرى');
+  }
+});
+
+/* =========================================================
+   المراجعة
+   ========================================================= */
+$('reviewBtn').addEventListener('click', () => {
+  renderReview();
+  showScreen($('reviewScreen'));
+});
+
+$('backToResult').addEventListener('click', () => {
+  showScreen($('resultScreen'));
+});
+
+function renderReview(){
+  const list = $('reviewList');
+  list.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userIdx = userAnswers[i];
+    const isCorrect = userIdx === q.correct;
+
+    const item = document.createElement('div');
+    item.className = 'review-item';
+
+    let html = '';
+    html += '<div class="rq"><span class="rn">' + (i+1) + '.</span> ' + escapeHtml(q.text) + '</div>';
+    html += '<div class="r-ans ' + (isCorrect ? 'you-ok' : 'you-no') + '">' +
+              '<span>' + (isCorrect ? '✅' : '❌') + '</span>' +
+              '<span><strong>إجابتك:</strong> ' + escapeHtml(q.options[userIdx] !== null && q.options[userIdx] !== undefined ? q.options[userIdx] : 'لم تُجب') + '</span>' +
+            '</div>';
+    if(!isCorrect){
+      html += '<div class="r-ans the-right">' +
+                '<span>🎯</span>' +
+                '<span><strong>الإجابة الصحيحة:</strong> ' + escapeHtml(q.options[q.correct]) + '</span>' +
+              '</div>';
+    }
+    html += '<div class="r-exp">📘 ' + escapeHtml(q.explanation) + '</div>';
+    html += '<div class="r-app"><strong>💡 التطبيق العملي:</strong> ' + escapeHtml(q.application) + '</div>';
+
+    item.innerHTML = html;
+    list.appendChild(item);
+  });
+}
+
+/* =========================================================
+   إعادة الاختبار
+   ========================================================= */
+$('retryBtn').addEventListener('click', () => {
+  questions.forEach(shuffleQuestion);
+  currentIndex = 0;
+  correctCount = 0;
+  currentStreak = 0;
+  userAnswers = new Array(TOTAL).fill(null);
+  progressBar.style.width = '0%';
+  qStreakEl.style.display = 'none';
+  confettiParticles = [];
+  cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  showScreen($('quizScreen'));
+  renderQuestion();
+});
+</script>
+</body>
+</html>
